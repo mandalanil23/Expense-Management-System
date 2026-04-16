@@ -1,0 +1,188 @@
+claude ai par ek web Application create karna hai niche diye gaye sare points ka use karna hai eske liye ek achha sa prompt likho or samjaho kiya karna hai
+prompt advance or professional hona chahiye.
+# Ek Expense Management system create karna hai "Jainco pvt ltd" ke name se or ye dark, light or 5 different color theam me hona chahiye, very advance features ke sath professional ho
+# sara dashboard script par ho HTML 5, Java script, CSS3 etc ka use karo
+# niche diye points side bar me sab point use ho or sab ka details bhi ho 
+main dashboard
+all expenses
+expense vs user
+user management
+permission manager
+email settings
+my profile
+admin panal
+
+# google sheet connect ho esle liye google script ka use ho or dummy data ka file bhi create karo
+# color mode dark, light or 5 different color theam ka option bhi ho
+# setup or deploy ka step by step bhi batao
+============================================================================================================================================================
+
+# ============================================================
+# JAINCO PVT LTD — ADVANCED EXPENSE MANAGEMENT SYSTEM
+# Full-Stack Web Application | HTML5 + CSS3 + JavaScript
+# ============================================================
+
+You are an expert full-stack web developer. Build a complete, production-ready, single-file Expense Management System for "Jainco Pvt Ltd" using pure HTML5, CSS3, and Vanilla JavaScript. No external frameworks like React/Vue. The entire app must run from a single HTML file with zero server dependency (except Google Sheets API).
+
+## ── BRANDING ──────────────────────────────────────────────
+- Company: Jainco Pvt Ltd
+- Logo: Professional monogram "J" with a gradient accent
+- Tagline: "Smart Expense Intelligence"
+- Primary accent: Configurable via theme engine
+
+## ── THEME ENGINE (CRITICAL REQUIREMENT) ──────────────────
+Implement a full theme switcher with 7 total modes:
+1. Light Mode — clean white, #1e293b text, professional
+2. Dark Mode — #0f172a bg, #e2e8f0 text, deep blacks
+3. Ocean Theme — blues/teals, #0ea5e9 accent, sea-inspired
+4. Forest Theme — greens, #22c55e accent, natural tones
+5. Sunset Theme — oranges/purples, #f97316 accent, warm tones
+6. Royal Theme — deep purples, #8b5cf6 accent, luxury feel
+7. Rose Gold Theme — pinks/golds, #ec4899 accent, elegant
+
+Theme selection must persist in localStorage. Add a floating theme panel (top-right button) showing all 7 options with live color swatches.
+
+## ── LAYOUT STRUCTURE ─────────────────────────────────────
+Build a fixed sidebar (260px) + main content layout:
+
+SIDEBAR contains:
+- Jainco logo + company name at top
+- Navigation links with icons (SVG inline icons, no external lib):
+  ├── 📊 Main Dashboard
+  ├── 💰 All Expenses
+  ├── 👥 Expense vs User
+  ├── 🛡️ User Management
+  ├── 🔐 Permission Manager
+  ├── 📧 Email Settings
+  ├── 👤 My Profile
+  └── ⚙️ Admin Panel
+- Logged-in user avatar + name at bottom of sidebar
+- Sidebar collapse toggle button
+
+## ── PAGE 1: MAIN DASHBOARD ───────────────────────────────
+Top KPI Cards row (animated count-up on load):
+- Total Expenses (This Month)
+- Pending Approvals
+- Approved Expenses
+- Rejected Expenses
+- Budget Utilization %
+- Active Users
+
+Charts Section (use Chart.js via CDN):
+- Line Chart: Monthly expense trend (12 months)
+- Doughnut Chart: Expense by category breakdown
+- Bar Chart: Top 5 users by spend
+- Area Chart: Budget vs Actual (overlay)
+
+Recent Transactions Table:
+- Date, Employee, Category, Amount, Status badge, Action buttons
+- Sortable columns, search bar, CSV export button
+
+## ── PAGE 2: ALL EXPENSES ─────────────────────────────────
+- Advanced filter panel: Date range, Category, Status, Amount range, Department
+- Data table with pagination (10/25/50 per page)
+- Bulk select + bulk approve/reject
+- Add New Expense modal with full form:
+  Fields: Date, Employee Name, Department, Category (dropdown), 
+  Sub-category, Amount, Currency (INR/USD/EUR), Description, 
+  Receipt upload (base64 preview), Approver assignment
+- Export: CSV, Print view
+- Status workflow: Draft → Submitted → Under Review → Approved/Rejected
+
+## ── PAGE 3: EXPENSE VS USER ──────────────────────────────
+- Comparison matrix: all users vs all months
+- Heat map style table (color intensity by spend)
+- Individual user drilldown on click
+- Radar chart: spending pattern per user
+- Department-wise grouping toggle
+
+## ── PAGE 4: USER MANAGEMENT ──────────────────────────────
+- User cards grid (avatar, name, role, department, total spend)
+- Add/Edit/Delete user modal
+- Role assignment: Super Admin, Admin, Manager, Employee, Viewer
+- Department assignment
+- Active/Inactive toggle with confirmation
+- User activity log table
+
+## ── PAGE 5: PERMISSION MANAGER ───────────────────────────
+- Permission matrix table: Roles (rows) × Modules (columns)
+- Toggle switches for each permission (Read/Write/Delete/Approve)
+- Custom role creation
+- Per-user override permissions
+- Audit log of permission changes
+
+## ── PAGE 6: EMAIL SETTINGS ───────────────────────────────
+- SMTP configuration form (host, port, username, password, SSL toggle)
+- Email templates editor (Approval notification, Rejection, Reminder)
+- Notification triggers: on submit, on approve, on reject, weekly summary
+- Test email button with status feedback
+- CC/BCC rules per department
+
+## ── PAGE 7: MY PROFILE ───────────────────────────────────
+- Profile card with avatar upload (base64)
+- Edit personal info: name, email, phone, designation, department
+- Change password form with strength meter
+- My expense history mini-table
+- Notification preferences toggles
+- Activity log (last 10 actions)
+
+## ── PAGE 8: ADMIN PANEL ──────────────────────────────────
+- System settings: company name, logo, currency, fiscal year
+- Category management (CRUD for expense categories)
+- Department management (CRUD)
+- Budget setting per department per month
+- Google Sheets sync status + manual sync button
+- Data backup (export all data as JSON)
+- System logs viewer
+
+## ── GOOGLE SHEETS INTEGRATION ────────────────────────────
+Implement Google Apps Script web app integration:
+- Config panel: Script URL input, Sheet ID input, API key
+- On "Sync" button: fetch data from Google Sheet via fetch() to Apps Script URL
+- Map columns: Date|Name|Dept|Category|Amount|Status|Notes
+- Auto-sync toggle (every 5 minutes via setInterval)
+- Last synced timestamp display
+- Error handling with user-friendly messages
+- Also provide the Google Apps Script code (doGet function) as a separate code block
+
+## ── DUMMY DATA ────────────────────────────────────────────
+Pre-populate with realistic dummy data:
+- 20 users across 5 departments (Sales, Marketing, IT, Finance, HR)
+- 200+ expense records spanning 12 months
+- Mixed statuses: 40% approved, 30% pending, 20% under review, 10% rejected
+- Categories: Travel, Food, Office Supplies, Software, Training, Client Entertainment
+- Amounts: INR 500 to INR 85,000
+
+## ── ADVANCED FEATURES (MUST INCLUDE) ────────────────────
+1. Smart Search: Global search bar (Ctrl+K shortcut) with instant results
+2. Notification Bell: In-app notifications drawer with unread count badge
+3. Keyboard Shortcuts: G+D (dashboard), G+E (expenses), Esc (close modal)
+4. Breadcrumb Navigation: Always visible current page path
+5. Loading Skeletons: Skeleton screens instead of spinners
+6. Toast Notifications: Success/Error/Warning toasts (auto-dismiss 3s)
+7. Confirmation Dialogs: For all destructive actions
+8. Responsive Design: Mobile sidebar becomes bottom nav on <768px
+9. Print Styles: @media print for clean expense reports
+10. Accessibility: ARIA labels, focus management, keyboard navigation
+
+## ── VISUAL POLISH ─────────────────────────────────────────
+- Smooth page transitions (fade + slide, 200ms)
+- Hover animations on cards and table rows
+- Status badges with pulse animation for "Pending"
+- Number counter animation on dashboard KPIs
+- Sidebar active state with left border accent
+- Sticky table headers
+- Custom scrollbar styling per theme
+- Chart tooltips with rich data
+
+## ── DELIVERABLES ─────────────────────────────────────────
+Provide in this exact order:
+1. index.html — Complete single-file application
+2. google-script.gs — Google Apps Script backend code  
+3. dummy-data.json — Standalone dummy data file
+4. SETUP-GUIDE.md — Step-by-step deployment guide covering:
+   - Local file open (no server needed)
+   - GitHub Pages deployment
+   - Google Apps Script setup + deployment
+   - Google Sheet template structure
+   - Troubleshooting common issues

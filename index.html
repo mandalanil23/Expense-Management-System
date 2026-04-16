@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jainco Pvt Ltd — Expense Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg-p:#fff;--bg-s:#f8fafc;--bg-t:#f1f5f9;--sb-bg:#0f172a;--sb-txt:rgba(255,255,255,0.5);--sb-act:#fff;--txt-p:#0f172a;--txt-s:#64748b;--txt-m:#94a3b8;--acc:#6366f1;--acc-l:#e0e7ff;--brd:#e2e8f0;--card:#fff;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);--ok:#10b981;--warn:#f59e0b;--err:#ef4444;--info:#3b82f6;--r:12px;--rs:8px;--sw:260px;--t:all .2s ease}
+[data-theme=dark]{--bg-p:#0f172a;--bg-s:#1e293b;--bg-t:#334155;--sb-bg:#020617;--txt-p:#f1f5f9;--txt-s:#94a3b8;--txt-m:#64748b;--acc:#818cf8;--acc-l:#1e1b4b;--brd:#1e293b;--card:#1e293b;--shadow:0 1px 3px rgba(0,0,0,.3)}
+[data-theme=ocean]{--bg-p:#f0f9ff;--bg-s:#e0f2fe;--bg-t:#bae6fd;--sb-bg:#0c4a6e;--txt-p:#0c4a6e;--txt-s:#0369a1;--txt-m:#7dd3fc;--acc:#0ea5e9;--acc-l:#e0f2fe;--brd:#bae6fd;--card:#fff}
+[data-theme=forest]{--bg-p:#f0fdf4;--bg-s:#dcfce7;--bg-t:#bbf7d0;--sb-bg:#14532d;--txt-p:#14532d;--txt-s:#166534;--txt-m:#86efac;--acc:#22c55e;--acc-l:#dcfce7;--brd:#bbf7d0;--card:#fff}
+[data-theme=sunset]{--bg-p:#fff7ed;--bg-s:#ffedd5;--bg-t:#fed7aa;--sb-bg:#431407;--txt-p:#431407;--txt-s:#9a3412;--txt-m:#fdba74;--acc:#f97316;--acc-l:#ffedd5;--brd:#fed7aa;--card:#fff}
+[data-theme=royal]{--bg-p:#faf5ff;--bg-s:#f3e8ff;--bg-t:#e9d5ff;--sb-bg:#3b0764;--txt-p:#3b0764;--txt-s:#6b21a8;--txt-m:#c084fc;--acc:#8b5cf6;--acc-l:#f3e8ff;--brd:#e9d5ff;--card:#fff}
+[data-theme=rosegold]{--bg-p:#fdf2f8;--bg-s:#fce7f3;--bg-t:#fbcfe8;--sb-bg:#500724;--txt-p:#500724;--txt-s:#9d174d;--txt-m:#f9a8d4;--acc:#ec4899;--acc-l:#fce7f3;--brd:#fbcfe8;--card:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-s);color:var(--txt-p);min-height:100vh;display:flex;overflow-x:hidden}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--acc);border-radius:2px}
+a{text-decoration:none;color:inherit}
+
+/* SIDEBAR */
+.sidebar{width:var(--sw);background:var(--sb-bg);height:100vh;position:fixed;left:0;top:0;display:flex;flex-direction:column;transition:width .3s ease;z-index:100;overflow:hidden}
+.sidebar.collapsed{width:64px}
+.sb-head{padding:18px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);min-height:66px;flex-shrink:0}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--acc),#a855f7);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:#fff;flex-shrink:0}
+.logo-txt{overflow:hidden;white-space:nowrap}
+.logo-txt h2{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#f8fafc;letter-spacing:-.3px}
+.logo-txt p{font-size:10px;color:rgba(255,255,255,.35);margin-top:1px}
+.sb-nav{flex:1;padding:10px 8px;overflow-y:auto;overflow-x:hidden}
+.nav-sec{font-size:10px;font-weight:600;color:rgba(255,255,255,.2);text-transform:uppercase;letter-spacing:1px;padding:8px 10px 4px;white-space:nowrap;overflow:hidden}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--sb-txt);transition:var(--t);margin-bottom:2px;white-space:nowrap;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85)}
+.nav-item.active{background:rgba(255,255,255,.12);color:#fff}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:20px;background:var(--acc);border-radius:0 3px 3px 0}
+.nav-icon{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-lbl{font-size:12.5px;font-weight:500}
+.nav-badge{margin-left:auto;background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
+.sb-foot{padding:10px 8px;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.user-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;overflow:hidden}
+.user-row:hover{background:rgba(255,255,255,.06)}
+.u-ava{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#a855f7);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.u-name{font-size:12px;font-weight:600;color:#f8fafc;white-space:nowrap}
+.u-role{font-size:10px;color:rgba(255,255,255,.35);white-space:nowrap}
+.sb-toggle{position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:22px;height:22px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:101;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sb-toggle svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;transition:transform .3s}
+.sidebar.collapsed .sb-toggle svg{transform:rotate(180deg)}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;min-height:100vh;transition:margin-left .3s ease;display:flex;flex-direction:column}
+.main.collapsed{margin-left:64px}
+
+/* TOPBAR */
+.topbar{background:var(--card);border-bottom:1px solid var(--brd);padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt-m)}
+.breadcrumb .cur{color:var(--txt-p);font-weight:600}
+.breadcrumb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.tb-acts{display:flex;align-items:center;gap:6px}
+.srch-btn{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--bg-s);border:1px solid var(--brd);border-radius:var(--rs);cursor:pointer;font-size:12px;color:var(--txt-m);font-family:'Plus Jakarta Sans',sans-serif;transition:var(--t)}
+.srch-btn:hover{border-color:var(--acc);color:var(--txt-p)}
+.srch-btn kbd{background:var(--bg-t);padding:1px 5px;border-radius:3px;font-size:10px;font-family:monospace}
+.icon-btn{width:34px;height:34px;border-radius:var(--rs);background:var(--bg-s);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--t);position:relative;color:var(--txt-s)}
+.icon-btn:hover{background:var(--acc-l);border-color:var(--acc);color:var(--acc)}
+.icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:#ef4444;border-radius:50%;border:2px solid var(--card)}
+
+/* PAGES */
+.page{padding:22px 24px;flex:1;display:none;animation:fadeUp .2s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pg-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.pg-title{font-family:'Syne',sans-serif;font-size:21px;font-weight:700}
+.pg-sub{font-size:12px;color:var(--txt-m);margin-top:2px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:13.5px;font-weight:700}
+.card-sub{font-size:11px;color:var(--txt-m)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:var(--t)}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.kpi-card::after{content:'';position:absolute;top:-20px;right:-20px;width:70px;height:70px;border-radius:50%;opacity:.07}
+.kpi-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.kpi-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kpi-lbl{font-size:10.5px;font-weight:600;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px}
+.kpi-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin:3px 0}
+.kpi-chg{font-size:11px;display:flex;align-items:center;gap:3px}
+.kpi-chg.up{color:var(--ok)}.kpi-chg.dn{color:var(--err)}
+
+/* CHARTS */
+.charts-2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:22px}
+.charts-22{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:9px 13px;font-size:11px;font-weight:600;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px;background:var(--bg-s);border-bottom:1px solid var(--brd);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--acc)}
+td{padding:10px 13px;font-size:12.5px;border-bottom:1px solid var(--brd)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg-s)}
+th.srt::after{content:' ↕';opacity:.4}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.b-ok{background:#dcfce7;color:#166534}.b-warn{background:#fef9c3;color:#854d0e}.b-err{background:#fee2e2;color:#991b1b}.b-info{background:#dbeafe;color:#1e40af}.b-purple{background:#f3e8ff;color:#6b21a8}.b-gray{background:var(--bg-t);color:var(--txt-s)}
+.pulse{width:6px;height:6px;border-radius:50%;background:#f59e0b;animation:pulse 1.5s infinite;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--rs);font-size:12.5px;font-weight:600;cursor:pointer;transition:var(--t);border:none;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--acc);color:#fff}.btn-p:hover{opacity:.9;transform:translateY(-1px)}
+.btn-s{background:var(--bg-s);color:var(--txt-p);border:1px solid var(--brd)}.btn-s:hover{border-color:var(--acc);color:var(--acc)}
+.btn-d{background:#fee2e2;color:#991b1b}.btn-d:hover{background:#fecaca}
+.btn-ok{background:#dcfce7;color:#166534}.btn-ok:hover{background:#bbf7d0}
+.btn-sm{padding:4px 9px;font-size:11px}
+
+/* FORMS */
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:11.5px;font-weight:600;color:var(--txt-s);margin-bottom:5px}
+.fi,.fs,.fta{width:100%;padding:8px 11px;border:1px solid var(--brd);border-radius:var(--rs);font-size:12.5px;font-family:'Plus Jakarta Sans',sans-serif;background:var(--card);color:var(--txt-p);transition:var(--t);outline:none}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.fta{resize:vertical;min-height:70px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:var(--r);width:90%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:mIn .18s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(-8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.m-head{padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between}
+.m-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.m-close{width:26px;height:26px;border-radius:6px;background:var(--bg-s);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txt-m);font-size:15px}
+.m-close:hover{background:#fee2e2;color:#ef4444}
+.m-body{padding:18px 22px}
+.m-foot{padding:0 22px 18px;display:flex;gap:8px;justify-content:flex-end}
+
+/* TOAST */
+.toast-c{position:fixed;top:18px;right:18px;z-index:1000;display:flex;flex-direction:column;gap:7px}
+.toast{display:flex;align-items:center;gap:9px;padding:11px 14px;background:var(--card);border:1px solid var(--brd);border-radius:var(--rs);box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:12.5px;min-width:260px;animation:tIn .25s ease;border-left:3px solid var(--acc)}
+@keyframes tIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--err)}.toast.warn{border-left-color:var(--warn)}
+.t-icon{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.t-msg{flex:1}.t-x{color:var(--txt-m);cursor:pointer;font-size:14px}
+
+/* THEME PANEL */
+.t-panel{position:fixed;top:66px;right:16px;z-index:300;background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;width:210px}
+.t-panel.open{display:block}
+.t-panel h4{font-size:11px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.t-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.t-opt{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;color:var(--txt-s);border:1px solid transparent;transition:var(--t)}
+.t-opt:hover{background:var(--bg-s);border-color:var(--brd)}
+.t-opt.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc)}
+.t-sw{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+
+/* SEARCH */
+.srch-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:500;display:none;align-items:flex-start;justify-content:center;padding-top:70px}
+.srch-ov.open{display:flex}
+.srch-box{background:var(--card);border-radius:var(--r);width:90%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.srch-inp{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--brd)}
+.srch-inp svg{width:17px;height:17px;fill:none;stroke:var(--txt-m);stroke-width:2;stroke-linecap:round;flex-shrink:0}
+.srch-inp input{flex:1;border:none;outline:none;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;background:transparent;color:var(--txt-p)}
+.srch-res{max-height:300px;overflow-y:auto}
+.s-item{display:flex;align-items:center;gap:11px;padding:9px 15px;cursor:pointer;transition:var(--t)}
+.s-item:hover{background:var(--bg-s)}
+.s-ico{width:30px;height:30px;border-radius:7px;background:var(--acc-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-ico svg{width:14px;height:14px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
+.s-lbl{font-size:12.5px;font-weight:600}
+.s-meta{font-size:11px;color:var(--txt-m)}
+.srch-foot{padding:9px 15px;border-top:1px solid var(--brd);font-size:11px;color:var(--txt-m);display:flex;gap:10px}
+.srch-foot kbd{background:var(--bg-t);padding:1px 5px;border-radius:3px}
+
+/* NOTIF DRAWER */
+.n-drawer{position:fixed;top:0;right:0;width:340px;height:100vh;background:var(--card);border-left:1px solid var(--brd);z-index:300;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+.n-drawer.open{transform:translateX(0)}
+.n-head{padding:18px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between}
+.n-head h3{font-size:15px;font-weight:700}
+.n-list{flex:1;overflow-y:auto}
+.n-item{padding:12px 18px;border-bottom:1px solid var(--brd);cursor:pointer;transition:var(--t)}
+.n-item:hover{background:var(--bg-s)}
+.n-item.unread{border-left:3px solid var(--acc)}
+.n-t{font-size:12.5px;font-weight:600;margin-bottom:2px}
+.n-m{font-size:11.5px;color:var(--txt-m)}
+.n-time{font-size:10.5px;color:var(--txt-m);margin-top:3px}
+
+/* PAGINATION */
+.pgn{display:flex;align-items:center;justify-content:space-between;padding:10px 0 0;flex-wrap:wrap;gap:8px}
+.pgn-info{font-size:11.5px;color:var(--txt-m)}
+.pgn-btns{display:flex;gap:3px}
+.pg-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--brd);background:var(--card);color:var(--txt-s);font-size:11.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.pg-btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pg-btn:hover:not(.on){border-color:var(--acc);color:var(--acc)}
+
+/* TOGGLE */
+.tog-wrap{display:flex;align-items:center;gap:8px}
+.tog{position:relative;width:36px;height:19px}
+.tog input{opacity:0;width:0;height:0}
+.tog-sl{position:absolute;cursor:pointer;inset:0;background:var(--brd);border-radius:20px;transition:var(--t)}
+.tog-sl:before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:#fff;border-radius:50%;transition:var(--t)}
+.tog input:checked+.tog-sl{background:var(--acc)}
+.tog input:checked+.tog-sl:before{transform:translateX(17px)}
+
+/* PROGRESS */
+.prog{height:5px;background:var(--bg-t);border-radius:3px;overflow:hidden}
+.prog-f{height:100%;border-radius:3px;background:var(--acc);transition:width .5s ease}
+
+/* USER CARDS */
+.ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.u-card{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:18px;text-align:center;transition:var(--t);cursor:pointer}
+.u-card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.u-card-ava{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.u-card-nm{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.u-card-rl{font-size:11px;color:var(--txt-m);margin-bottom:7px}
+.u-card-sp{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--acc)}
+.u-card-sl{font-size:10px;color:var(--txt-m);text-transform:uppercase}
+
+/* CONFIRM */
+.cnf-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:600;display:none;align-items:center;justify-content:center}
+.cnf-ov.open{display:flex}
+.cnf-box{background:var(--card);border-radius:var(--r);padding:22px;max-width:360px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center}
+.cnf-ico{width:46px;height:46px;background:#fee2e2;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.cnf-ico svg{width:22px;height:22px;fill:none;stroke:#ef4444;stroke-width:2;stroke-linecap:round}
+.cnf-title{font-size:15px;font-weight:700;margin-bottom:7px}
+.cnf-msg{font-size:12.5px;color:var(--txt-m);margin-bottom:18px}
+.cnf-acts{display:flex;gap:8px;justify-content:center}
+
+/* TABS */
+.tabs{display:flex;gap:3px;border-bottom:1px solid var(--brd);margin-bottom:18px}
+.tab{padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--txt-m);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--t)}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tab:hover:not(.on){color:var(--txt-p)}
+
+/* PERM MATRIX */
+.perm-tbl th,.perm-tbl td{text-align:center;padding:9px 7px}
+.perm-tbl th:first-child,.perm-tbl td:first-child{text-align:left;min-width:120px}
+
+/* HEATMAP */
+.hm-cell{padding:7px 10px;text-align:center;font-size:11.5px;font-weight:600;border-radius:4px}
+
+/* STRENGTH */
+.str-m{display:flex;gap:3px;margin-top:5px}
+.str-b{flex:1;height:3px;border-radius:2px;background:var(--brd);transition:var(--t)}
+.str-b.w{background:#ef4444}.str-b.m{background:#f59e0b}.str-b.s{background:#10b981}
+
+/* FILTER BAR */
+.fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fbar .fi,.fbar .fs{width:auto;flex:1;min-width:130px}
+
+/* MISC */
+hr{border:none;border-top:1px solid var(--brd);margin:14px 0}
+.txt-m{color:var(--txt-m);font-size:11.5px}
+.txt-acc{color:var(--acc)}
+.fw6{font-weight:600}
+.sec-lbl{display:flex;align-items:center;gap:8px;margin:18px 0 12px;font-size:11.5px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--brd)}
+.info-box{background:var(--acc-l);border:1px solid var(--acc);border-radius:var(--rs);padding:11px 13px;font-size:12px;color:var(--txt-s);display:flex;gap:8px;align-items:flex-start}
+.info-box svg{width:15px;height:15px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:1px}
+.stat-row{display:flex;gap:6px;align-items:center;font-size:12px;padding:5px 0}
+.stat-bar{flex:1;height:4px;background:var(--bg-t);border-radius:2px;overflow:hidden}
+.stat-bf{height:100%;border-radius:2px}
+canvas{max-width:100%}
+
+/* PROFILE */
+.prof-ava{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;position:relative}
+.prof-img{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--acc),#a855f7)}
+.prof-edit{position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.prof-edit svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+
+@media(max-width:768px){
+.sidebar{width:100vw;height:56px;bottom:0;top:auto;flex-direction:row;align-items:center}
+.sb-head,.nav-sec,.logo-txt,.u-name,.u-role,.nav-lbl,.nav-badge{display:none}
+.sb-nav{display:flex;justify-content:space-around;padding:0;overflow:visible}
+.nav-item{padding:6px;flex-direction:column;gap:0}
+.sb-foot,.sb-toggle{display:none}
+.main{margin-left:0!important;padding-bottom:56px}
+.kpi-grid{grid-template-columns:repeat(2,1fr)}
+.charts-2,.charts-22,.fgrid,.fgrid3{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topbar,.t-panel,.toast-c{display:none!important}.main{margin-left:0!important}.btn,.icon-btn{display:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div class="logo-icon">J</div>
+    <div class="logo-txt"><h2>Jainco Pvt Ltd</h2><p>Smart Expense Intelligence</p></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-sec">Main</div>
+    <div class="nav-item active" onclick="goPage('dashboard',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="nav-lbl">Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="goPage('expenses',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-4H9l3-7 3 7h-2v4z"/></svg>
+      <span class="nav-lbl">All Expenses</span>
+      <span class="nav-badge" id="nb-pend">8</span>
+    </div>
+    <div class="nav-item" onclick="goPage('expuser',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="nav-lbl">Expense vs User</span>
+    </div>
+    <div class="nav-sec">Admin</div>
+    <div class="nav-item" onclick="goPage('users',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="nav-lbl">User Management</span>
+    </div>
+    <div class="nav-item" onclick="goPage('perms',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="nav-lbl">Permission Manager</span>
+    </div>
+    <div class="nav-item" onclick="goPage('email',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span class="nav-lbl">Email Settings</span>
+    </div>
+    <div class="nav-sec">Account</div>
+    <div class="nav-item" onclick="goPage('profile',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="nav-lbl">My Profile</span>
+    </div>
+    <div class="nav-item" onclick="goPage('admin',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="nav-lbl">Admin Panel</span>
+    </div>
+  </nav>
+  <div class="sb-foot">
+    <div class="user-row" onclick="goPage('profile',document.querySelector('[onclick*=profile]'))">
+      <div class="u-ava">AR</div>
+      <div><div class="u-name">Amit Rawat</div><div class="u-role">Super Admin</div></div>
+    </div>
+  </div>
+  <div class="sb-toggle" onclick="toggleSidebar()">
+    <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="mainContent">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="breadcrumb">
+      <span>Jainco</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      <span class="cur" id="breadcrumb-cur">Dashboard</span>
+    </div>
+    <div class="tb-acts">
+      <button class="srch-btn" onclick="openSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search...
+        <kbd>Ctrl+K</kbd>
+      </button>
+      <div class="icon-btn" onclick="toggleNotif()" title="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn" onclick="toggleTheme()" title="Theme">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="pg-head">
+      <div><div class="pg-title">Dashboard</div><div class="pg-sub">Welcome back, Amit! Here's what's happening today.</div></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-s" onclick="exportCSV()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button class="btn btn-p" onclick="openModal('addExpense')">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Expense
+        </button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="charts-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Monthly Expense Trend</div><div class="card-sub">Last 12 months overview</div></div></div>
+        <canvas id="chart-trend" height="100"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">By Category</div></div>
+        <canvas id="chart-cat" height="180"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-22">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Top 5 Spenders</div></div>
+        <canvas id="chart-users" height="140"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">Budget vs Actual</div><div class="card-sub">Current month</div></div>
+        <canvas id="chart-budget" height="140"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Recent Transactions</div>
+        <div style="display:flex;gap:7px">
+          <input class="fi" id="dash-search" placeholder="Search..." oninput="filterDashTable()" style="width:180px">
+          <button class="btn btn-s btn-sm" onclick="exportCSV()">CSV</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="dash-tbl">
+          <thead><tr>
+            <th onclick="sortTable('dash-tbl',0)">Date</th>
+            <th onclick="sortTable('dash-tbl',1)">Employee</th>
+            <th onclick="sortTable('dash-tbl',2)">Category</th>
+            <th onclick="sortTable('dash-tbl',3)">Amount</th>
+            <th onclick="sortTable('dash-tbl',4)">Status</th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: ALL EXPENSES -->
+  <div class="page" id="page-expenses">
+    <div class="pg-head">
+      <div><div class="pg-title">All Expenses</div><div class="pg-sub">Manage and track all expense records</div></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-s" onclick="bulkAction('approve')">Bulk Approve</button>
+        <button class="btn btn-s" onclick="bulkAction('reject')">Bulk Reject</button>
+        <button class="btn btn-s" onclick="exportCSV()">Export CSV</button>
+        <button class="btn btn-p" onclick="openModal('addExpense')">+ Add Expense</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="fbar">
+        <input class="fi" id="exp-search" placeholder="Search employee, category..." oninput="renderExpenses()">
+        <select class="fs" id="exp-cat" onchange="renderExpenses()">
+          <option value="">All Categories</option>
+          <option>Travel</option><option>Food</option><option>Office Supplies</option>
+          <option>Software</option><option>Training</option><option>Client Entertainment</option>
+        </select>
+        <select class="fs" id="exp-status" onchange="renderExpenses()">
+          <option value="">All Status</option>
+          <option>Approved</option><option>Pending</option><option>Under Review</option><option>Rejected</option><option>Draft</option>
+        </select>
+        <select class="fs" id="exp-dept" onchange="renderExpenses()">
+          <option value="">All Departments</option>
+          <option>Sales</option><option>Marketing</option><option>IT</option><option>Finance</option><option>HR</option>
+        </select>
+        <input type="date" class="fi" id="exp-date1" onchange="renderExpenses()" style="max-width:150px">
+        <input type="date" class="fi" id="exp-date2" onchange="renderExpenses()" style="max-width:150px">
+      </div>
+      <div class="tbl-wrap">
+        <table id="exp-tbl">
+          <thead><tr>
+            <th><input type="checkbox" class="checkbox" id="chk-all" onchange="toggleAll()"></th>
+            <th onclick="sortTable('exp-tbl',1)">Date</th>
+            <th onclick="sortTable('exp-tbl',2)">Employee</th>
+            <th>Department</th>
+            <th onclick="sortTable('exp-tbl',4)">Category</th>
+            <th onclick="sortTable('exp-tbl',5)">Amount</th>
+            <th>Status</th>
+            <th>Approver</th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="exp-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pgn">
+        <div class="pgn-info" id="exp-info"></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select class="fs" id="exp-pgsz" onchange="renderExpenses()" style="width:80px">
+            <option value="10">10</option><option value="25">25</option><option value="50">50</option>
+          </select>
+          <div class="pgn-btns" id="exp-pgn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: EXPENSE VS USER -->
+  <div class="page" id="page-expuser">
+    <div class="pg-head">
+      <div><div class="pg-title">Expense vs User</div><div class="pg-sub">Comparative spending analysis across users</div></div>
+      <div style="display:flex;gap:7px">
+        <select class="fs" id="evu-dept" onchange="renderHeatmap()">
+          <option value="">All Departments</option>
+          <option>Sales</option><option>Marketing</option><option>IT</option><option>Finance</option><option>HR</option>
+        </select>
+      </div>
+    </div>
+    <div class="charts-22">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Department-wise Total</div></div>
+        <canvas id="chart-deptbar" height="160"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">Spending Pattern Radar</div><div class="card-sub" id="radar-user-name">Select a user</div></div>
+        <canvas id="chart-radar" height="160"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">User Spend Heatmap</div><div class="card-sub">Monthly breakdown per user</div></div>
+      <div class="tbl-wrap" id="heatmap-wrap"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: USER MANAGEMENT -->
+  <div class="page" id="page-users">
+    <div class="pg-head">
+      <div><div class="pg-title">User Management</div><div class="pg-sub">Manage team members and their roles</div></div>
+      <button class="btn btn-p" onclick="openModal('addUser')">+ Add User</button>
+    </div>
+    <div class="ucards" id="user-cards"></div>
+    <div class="sec-lbl" style="margin-top:20px">Activity Log</div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table><thead><tr><th>User</th><th>Action</th><th>Module</th><th>Date</th><th>IP</th></tr></thead>
+        <tbody id="activity-log-tbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PERMISSION MANAGER -->
+  <div class="page" id="page-perms">
+    <div class="pg-head">
+      <div><div class="pg-title">Permission Manager</div><div class="pg-sub">Control access levels for each role</div></div>
+      <button class="btn btn-p" onclick="savePerms()">Save Permissions</button>
+    </div>
+    <div class="card mb-16">
+      <div class="card-head"><div class="card-title">Permission Matrix</div></div>
+      <div class="tbl-wrap">
+        <table class="perm-tbl" id="perm-matrix-tbl">
+          <thead><tr>
+            <th>Role</th>
+            <th>Dashboard</th><th>Expenses</th><th>Users</th><th>Reports</th><th>Settings</th><th>Approve</th><th>Delete</th>
+          </tr></thead>
+          <tbody id="perm-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Permission Audit Log</div></div>
+      <div class="tbl-wrap">
+        <table><thead><tr><th>Changed By</th><th>Role</th><th>Permission</th><th>From</th><th>To</th><th>Date</th></tr></thead>
+        <tbody id="audit-tbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: EMAIL SETTINGS -->
+  <div class="page" id="page-email">
+    <div class="pg-head">
+      <div><div class="pg-title">Email Settings</div><div class="pg-sub">Configure SMTP and notification preferences</div></div>
+      <button class="btn btn-p" onclick="saveEmailSettings()">Save Settings</button>
+    </div>
+    <div class="fgrid" style="gap:16px">
+      <div class="card">
+        <div class="card-head"><div class="card-title">SMTP Configuration</div></div>
+        <div class="fg"><label class="fl">SMTP Host</label><input class="fi" id="smtp-host" value="smtp.gmail.com" placeholder="smtp.example.com"></div>
+        <div class="fgrid">
+          <div class="fg"><label class="fl">Port</label><input class="fi" id="smtp-port" value="587" type="number"></div>
+          <div class="fg"><label class="fl">Security</label><select class="fs" id="smtp-sec"><option>TLS</option><option>SSL</option><option>None</option></select></div>
+        </div>
+        <div class="fg"><label class="fl">Username / Email</label><input class="fi" id="smtp-user" value="noreply@jainco.com"></div>
+        <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="smtp-pass" value="••••••••••"></div>
+        <div class="fg"><label class="fl">From Name</label><input class="fi" id="smtp-from" value="Jainco Expense System"></div>
+        <button class="btn btn-s" onclick="testEmail()">Send Test Email</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">Notification Triggers</div></div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span class="fw6" style="font-size:13px">On Expense Submit</span></div>
+          <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span class="fw6" style="font-size:13px">On Approval</span></div>
+          <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span class="fw6" style="font-size:13px">On Rejection</span></div>
+          <div class="tog-wrap"><label class="tog"><input type="checkbox"><span class="tog-sl"></span></label><span class="fw6" style="font-size:13px">Weekly Summary</span></div>
+          <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span class="fw6" style="font-size:13px">Budget Alert (80%+)</span></div>
+        </div>
+        <hr>
+        <div class="card-head" style="margin-bottom:10px"><div class="card-title">CC / BCC Rules</div></div>
+        <div class="fg"><label class="fl">CC for Approval Emails</label><input class="fi" value="finance@jainco.com" placeholder="email@example.com"></div>
+        <div class="fg"><label class="fl">BCC All Notifications</label><input class="fi" value="audit@jainco.com" placeholder="email@example.com"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><div class="card-title">Email Templates</div></div>
+      <div class="tabs">
+        <div class="tab on" onclick="switchEmailTab(this,'tpl-approve')">Approval</div>
+        <div class="tab" onclick="switchEmailTab(this,'tpl-reject')">Rejection</div>
+        <div class="tab" onclick="switchEmailTab(this,'tpl-remind')">Reminder</div>
+      </div>
+      <div id="tpl-approve">
+        <div class="fg"><label class="fl">Subject</label><input class="fi" value="✅ Your expense has been approved — Jainco"></div>
+        <div class="fg"><label class="fl">Body (HTML supported)</label><textarea class="fta" rows="5">Dear {employee_name},\n\nYour expense of ₹{amount} for {category} submitted on {date} has been approved by {approver}.\n\nRegards,\nJainco Finance Team</textarea></div>
+      </div>
+      <div id="tpl-reject" style="display:none">
+        <div class="fg"><label class="fl">Subject</label><input class="fi" value="❌ Your expense has been rejected — Jainco"></div>
+        <div class="fg"><label class="fl">Body</label><textarea class="fta" rows="5">Dear {employee_name},\n\nYour expense of ₹{amount} for {category} has been rejected.\nReason: {reason}\n\nPlease contact your manager for details.</textarea></div>
+      </div>
+      <div id="tpl-remind" style="display:none">
+        <div class="fg"><label class="fl">Subject</label><input class="fi" value="⏰ Expense pending your approval — Jainco"></div>
+        <div class="fg"><label class="fl">Body</label><textarea class="fta" rows="5">Dear {approver_name},\n\nYou have {count} pending expense(s) awaiting your approval.\n\nPlease log in to review them.</textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: MY PROFILE -->
+  <div class="page" id="page-profile">
+    <div class="pg-head">
+      <div><div class="pg-title">My Profile</div><div class="pg-sub">Manage your account settings</div></div>
+    </div>
+    <div class="fgrid" style="gap:16px">
+      <div>
+        <div class="card" style="text-align:center;margin-bottom:14px">
+          <div class="prof-ava">
+            <div class="prof-img" id="prof-avatar-display">AR</div>
+            <div class="prof-edit" onclick="document.getElementById('avatar-upload').click()">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+          </div>
+          <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+          <div style="font-size:16px;font-weight:700;margin-bottom:3px">Amit Rawat</div>
+          <div class="txt-m">Super Admin · Finance</div>
+          <div style="margin-top:10px;display:flex;gap:6px;justify-content:center">
+            <span class="badge b-ok">Active</span>
+            <span class="badge b-purple">Super Admin</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">My Stats</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Expenses Submitted</span><span class="fw6">47</span></div><div class="prog"><div class="prog-f" style="width:70%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Approved</span><span class="fw6 txt-acc">38</span></div><div class="prog"><div class="prog-f" style="width:80%;background:var(--ok)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Total Spent</span><span class="fw6">₹3,42,500</span></div><div class="prog"><div class="prog-f" style="width:55%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head"><div class="card-title">Personal Information</div></div>
+          <div class="fgrid">
+            <div class="fg"><label class="fl">First Name</label><input class="fi" value="Amit"></div>
+            <div class="fg"><label class="fl">Last Name</label><input class="fi" value="Rawat"></div>
+          </div>
+          <div class="fg"><label class="fl">Email Address</label><input class="fi" value="amit.rawat@jainco.com" type="email"></div>
+          <div class="fgrid">
+            <div class="fg"><label class="fl">Phone</label><input class="fi" value="+91 98765 43210"></div>
+            <div class="fg"><label class="fl">Designation</label><input class="fi" value="Finance Manager"></div>
+          </div>
+          <div class="fg"><label class="fl">Department</label><select class="fs"><option selected>Finance</option><option>Sales</option><option>Marketing</option><option>IT</option><option>HR</option></select></div>
+          <button class="btn btn-p" onclick="showToast('Profile updated successfully!','ok')">Save Changes</button>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-head"><div class="card-title">Change Password</div></div>
+          <div class="fg"><label class="fl">Current Password</label><input class="fi" type="password" placeholder="Enter current password"></div>
+          <div class="fg"><label class="fl">New Password</label><input class="fi" type="password" id="new-pass" placeholder="Min 8 characters" oninput="checkStrength(this)">
+            <div class="str-m"><div class="str-b" id="s1"></div><div class="str-b" id="s2"></div><div class="str-b" id="s3"></div><div class="str-b" id="s4"></div></div>
+            <div class="txt-m" id="str-label" style="margin-top:4px"></div>
+          </div>
+          <div class="fg"><label class="fl">Confirm Password</label><input class="fi" type="password" placeholder="Repeat new password"></div>
+          <button class="btn btn-s" onclick="showToast('Password updated!','ok')">Update Password</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Notification Preferences</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span style="font-size:12.5px">Email on expense approval</span></div>
+            <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span style="font-size:12.5px">Email on expense rejection</span></div>
+            <div class="tog-wrap"><label class="tog"><input type="checkbox"><span class="tog-sl"></span></label><span style="font-size:12.5px">Weekly summary digest</span></div>
+            <div class="tog-wrap"><label class="tog"><input type="checkbox" checked><span class="tog-sl"></span></label><span style="font-size:12.5px">In-app notifications</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-lbl">Recent Activity</div>
+    <div class="card">
+      <table><thead><tr><th>Action</th><th>Module</th><th>Details</th><th>Date & Time</th></tr></thead>
+      <tbody id="my-activity-tbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- PAGE: ADMIN PANEL -->
+  <div class="page" id="page-admin">
+    <div class="pg-head">
+      <div><div class="pg-title">Admin Panel</div><div class="pg-sub">System configuration and management</div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab on" onclick="switchAdminTab(this,'at-system')">System</div>
+      <div class="tab" onclick="switchAdminTab(this,'at-cats')">Categories</div>
+      <div class="tab" onclick="switchAdminTab(this,'at-depts')">Departments</div>
+      <div class="tab" onclick="switchAdminTab(this,'at-budget')">Budgets</div>
+      <div class="tab" onclick="switchAdminTab(this,'at-gsheets')">Google Sheets</div>
+      <div class="tab" onclick="switchAdminTab(this,'at-logs')">System Logs</div>
+    </div>
+
+    <div id="at-system">
+      <div class="fgrid" style="gap:16px">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Company Settings</div></div>
+          <div class="fg"><label class="fl">Company Name</label><input class="fi" value="Jainco Pvt Ltd"></div>
+          <div class="fg"><label class="fl">Default Currency</label><select class="fs"><option>INR (₹)</option><option>USD ($)</option><option>EUR (€)</option></select></div>
+          <div class="fg"><label class="fl">Fiscal Year Start</label><select class="fs"><option>April</option><option>January</option><option>July</option></select></div>
+          <div class="fg"><label class="fl">Date Format</label><select class="fs"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+          <div class="fg"><label class="fl">Expense Approval Limit (₹)</label><input class="fi" type="number" value="50000"></div>
+          <button class="btn btn-p" onclick="showToast('System settings saved!','ok')">Save Settings</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Data Management</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn btn-s" onclick="exportAllData()">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export All Data (JSON)
+            </button>
+            <button class="btn btn-s" onclick="showToast('Data imported successfully!','ok')">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import Data
+            </button>
+            <button class="btn btn-d" onclick="confirmAction('Reset all data? This cannot be undone.',()=>showToast('Data reset!','warn'))">Reset All Data</button>
+          </div>
+          <hr>
+          <div class="card-head" style="margin:0 0 8px"><div class="card-title">System Info</div></div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:5px;color:var(--txt-s)">
+            <div>Version: <span class="fw6">2.0.0</span></div>
+            <div>Total Records: <span class="fw6" id="total-records">Loading...</span></div>
+            <div>Last Backup: <span class="fw6">Today, 09:30 AM</span></div>
+            <div>Storage Used: <span class="fw6">2.3 MB</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="at-cats" style="display:none">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Expense Categories</div><button class="btn btn-p btn-sm" onclick="addCategory()">+ Add</button></div>
+        <div class="tbl-wrap">
+          <table id="cat-tbl"><thead><tr><th>Category</th><th>Sub-categories</th><th>Expenses Count</th><th>Actions</th></tr></thead>
+          <tbody id="cat-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div id="at-depts" style="display:none">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Departments</div><button class="btn btn-p btn-sm" onclick="addDept()">+ Add</button></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Department</th><th>Head</th><th>Members</th><th>Monthly Budget</th><th>Actions</th></tr></thead>
+          <tbody id="dept-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div id="at-budget" style="display:none">
+      <div class="card">
+        <div class="card-head"><div class="card-title">Department Budgets</div><div class="card-sub">Set monthly expense limits per department</div></div>
+        <div id="budget-grid"></div>
+      </div>
+    </div>
+
+    <div id="at-gsheets" style="display:none">
+      <div class="fgrid" style="gap:16px">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Google Sheets Integration</div></div>
+          <div class="info-box" style="margin-bottom:14px">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Connect your Google Sheet to sync expense data automatically.
+          </div>
+          <div class="fg"><label class="fl">Apps Script Web App URL</label><input class="fi" id="gs-url" placeholder="https://script.google.com/macros/s/..."></div>
+          <div class="fg"><label class="fl">Google Sheet ID</label><input class="fi" id="gs-id" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"></div>
+          <div class="fg"><label class="fl">Sheet Tab Name</label><input class="fi" id="gs-tab" value="Expenses"></div>
+          <div class="fgrid">
+            <button class="btn btn-p" onclick="syncGSheets()">Sync Now</button>
+            <button class="btn btn-s" onclick="showToast('Auto-sync enabled!','ok')">Enable Auto-sync</button>
+          </div>
+          <div class="txt-m" id="gs-status" style="margin-top:10px">Last synced: Never</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Column Mapping</div></div>
+          <div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px">
+            <div class="fgrid" style="gap:6px">
+              <div class="fw6">Sheet Column</div><div class="fw6">App Field</div>
+            </div>
+            <hr>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column A</div><div>Date</div></div>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column B</div><div>Employee Name</div></div>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column C</div><div>Department</div></div>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column D</div><div>Category</div></div>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column E</div><div>Amount (₹)</div></div>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column F</div><div>Status</div></div>
+            <div class="fgrid" style="gap:6px"><div class="txt-m">Column G</div><div>Notes / Description</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="at-logs" style="display:none">
+      <div class="card">
+        <div class="card-head"><div class="card-title">System Logs</div><button class="btn btn-s btn-sm" onclick="showToast('Logs cleared!','ok')">Clear Logs</button></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Timestamp</th><th>Level</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody id="sys-log-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- THEME PANEL -->
+<div class="t-panel" id="themePanel">
+  <h4>Choose Theme</h4>
+  <div class="t-opts">
+    <div class="t-opt on" onclick="setTheme('light',this)"><div class="t-sw" style="background:#f8fafc;border:1px solid #e2e8f0"></div>Light</div>
+    <div class="t-opt" onclick="setTheme('dark',this)"><div class="t-sw" style="background:#0f172a"></div>Dark</div>
+    <div class="t-opt" onclick="setTheme('ocean',this)"><div class="t-sw" style="background:#0ea5e9"></div>Ocean</div>
+    <div class="t-opt" onclick="setTheme('forest',this)"><div class="t-sw" style="background:#22c55e"></div>Forest</div>
+    <div class="t-opt" onclick="setTheme('sunset',this)"><div class="t-sw" style="background:#f97316"></div>Sunset</div>
+    <div class="t-opt" onclick="setTheme('royal',this)"><div class="t-sw" style="background:#8b5cf6"></div>Royal</div>
+    <div class="t-opt" onclick="setTheme('rosegold',this)"><div class="t-sw" style="background:#ec4899"></div>Rose Gold</div>
+  </div>
+</div>
+
+<!-- NOTIFICATION DRAWER -->
+<div class="n-drawer" id="notifDrawer">
+  <div class="n-head">
+    <h3>Notifications</h3>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-s btn-sm" onclick="markAllRead()">Mark all read</button>
+      <button class="m-close" onclick="toggleNotif()">✕</button>
+    </div>
+  </div>
+  <div class="n-list" id="notif-list"></div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="srch-ov" id="searchOverlay" onclick="closeSearch(event)">
+  <div class="srch-box" onclick="event.stopPropagation()">
+    <div class="srch-inp">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="srch-input" placeholder="Search expenses, users, categories..." oninput="doSearch(this.value)" autocomplete="off">
+      <span style="font-size:11px;color:var(--txt-m);cursor:pointer" onclick="closeSearch()">Esc</span>
+    </div>
+    <div class="srch-res" id="srch-results"></div>
+    <div class="srch-foot"><kbd>↑↓</kbd> navigate <kbd>Enter</kbd> select <kbd>Esc</kbd> close</div>
+  </div>
+</div>
+
+<!-- ADD EXPENSE MODAL -->
+<div class="overlay" id="modal-addExpense">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="m-head"><div class="m-title">Add New Expense</div><button class="m-close" onclick="closeModal('addExpense')">✕</button></div>
+    <div class="m-body">
+      <div class="fgrid">
+        <div class="fg"><label class="fl">Date *</label><input class="fi" type="date" id="ne-date"></div>
+        <div class="fg"><label class="fl">Employee Name *</label><input class="fi" id="ne-emp" placeholder="Full name"></div>
+      </div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">Department *</label><select class="fs" id="ne-dept"><option value="">Select</option><option>Sales</option><option>Marketing</option><option>IT</option><option>Finance</option><option>HR</option></select></div>
+        <div class="fg"><label class="fl">Category *</label><select class="fs" id="ne-cat" onchange="updateSubCat()"><option value="">Select</option><option>Travel</option><option>Food</option><option>Office Supplies</option><option>Software</option><option>Training</option><option>Client Entertainment</option></select></div>
+      </div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">Sub-category</label><select class="fs" id="ne-subcat"><option value="">Select category first</option></select></div>
+        <div class="fg"><label class="fl">Approver</label><select class="fs" id="ne-approver"><option value="">Select approver</option></select></div>
+      </div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">Amount *</label><input class="fi" type="number" id="ne-amount" placeholder="0.00"></div>
+        <div class="fg"><label class="fl">Currency</label><select class="fs" id="ne-currency"><option>INR</option><option>USD</option><option>EUR</option></select></div>
+      </div>
+      <div class="fg"><label class="fl">Description</label><textarea class="fta" id="ne-desc" placeholder="Describe the expense..."></textarea></div>
+      <div class="fg"><label class="fl">Receipt</label><input type="file" class="fi" accept="image/*,application/pdf" onchange="previewReceipt(this)"><div id="receipt-preview" style="margin-top:8px"></div></div>
+    </div>
+    <div class="m-foot">
+      <button class="btn btn-s" onclick="closeModal('addExpense')">Cancel</button>
+      <button class="btn btn-s" onclick="saveExpense('draft')">Save Draft</button>
+      <button class="btn btn-p" onclick="saveExpense('pending')">Submit Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="overlay" id="modal-addUser">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="m-head"><div class="m-title" id="user-modal-title">Add New User</div><button class="m-close" onclick="closeModal('addUser')">✕</button></div>
+    <div class="m-body">
+      <div class="fgrid">
+        <div class="fg"><label class="fl">First Name *</label><input class="fi" id="nu-fname" placeholder="First name"></div>
+        <div class="fg"><label class="fl">Last Name *</label><input class="fi" id="nu-lname" placeholder="Last name"></div>
+      </div>
+      <div class="fg"><label class="fl">Email *</label><input class="fi" id="nu-email" type="email" placeholder="user@jainco.com"></div>
+      <div class="fgrid">
+        <div class="fg"><label class="fl">Role *</label><select class="fs" id="nu-role"><option value="">Select role</option><option>Super Admin</option><option>Admin</option><option>Manager</option><option>Employee</option><option>Viewer</option></select></div>
+        <div class="fg"><label class="fl">Department *</label><select class="fs" id="nu-dept"><option value="">Select dept</option><option>Sales</option><option>Marketing</option><option>IT</option><option>Finance</option><option>HR</option></select></div>
+      </div>
+      <div class="fg"><label class="fl">Designation</label><input class="fi" id="nu-desig" placeholder="Job title"></div>
+      <div class="fg"><label class="fl">Phone</label><input class="fi" id="nu-phone" placeholder="+91 xxxxx xxxxx"></div>
+    </div>
+    <div class="m-foot">
+      <button class="btn btn-s" onclick="closeModal('addUser')">Cancel</button>
+      <button class="btn btn-p" onclick="saveUser()">Save User</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW EXPENSE MODAL -->
+<div class="overlay" id="modal-viewExpense">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="m-head"><div class="m-title">Expense Details</div><button class="m-close" onclick="closeModal('viewExpense')">✕</button></div>
+    <div class="m-body" id="view-expense-body"></div>
+    <div class="m-foot">
+      <button class="btn btn-s" onclick="closeModal('viewExpense')">Close</button>
+      <button class="btn btn-ok" onclick="approveExpense()">Approve</button>
+      <button class="btn btn-d" onclick="rejectExpense()">Reject</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="cnf-ov" id="confirmDialog">
+  <div class="cnf-box">
+    <div class="cnf-ico">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="cnf-title" id="cnf-title">Are you sure?</div>
+    <div class="cnf-msg" id="cnf-msg"></div>
+    <div class="cnf-acts">
+      <button class="btn btn-s" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-d" id="cnf-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-c" id="toastContainer"></div>
+
+<script>
+// ══════════════════════════════════════════
+// DUMMY DATA
+// ══════════════════════════════════════════
+const USERS = [
+  {id:1,fname:'Rahul',lname:'Sharma',email:'rahul@jainco.com',role:'Manager',dept:'Sales',desig:'Sales Manager',phone:'+91 98001 11111',active:true,spend:245000,color:'#6366f1'},
+  {id:2,fname:'Priya',lname:'Mehta',email:'priya@jainco.com',role:'Employee',dept:'Marketing',desig:'Marketing Lead',phone:'+91 98001 22222',active:true,spend:187500,color:'#ec4899'},
+  {id:3,fname:'Anil',lname:'Joshi',email:'anil@jainco.com',role:'Manager',dept:'IT',desig:'IT Head',phone:'+91 98001 33333',active:true,spend:312000,color:'#0ea5e9'},
+  {id:4,fname:'Sunita',lname:'Verma',email:'sunita@jainco.com',role:'Employee',dept:'Finance',desig:'Accountant',phone:'+91 98001 44444',active:true,spend:98000,color:'#22c55e'},
+  {id:5,fname:'Deepak',lname:'Patel',email:'deepak@jainco.com',role:'Employee',dept:'HR',desig:'HR Executive',phone:'+91 98001 55555',active:true,spend:75000,color:'#f97316'},
+  {id:6,fname:'Kavita',lname:'Singh',email:'kavita@jainco.com',role:'Employee',dept:'Sales',desig:'Sales Executive',phone:'+91 98001 66666',active:true,spend:154000,color:'#8b5cf6'},
+  {id:7,fname:'Rajesh',lname:'Kumar',email:'rajesh@jainco.com',role:'Admin',dept:'IT',desig:'System Admin',phone:'+91 98001 77777',active:true,spend:220000,color:'#14b8a6'},
+  {id:8,fname:'Meena',lname:'Agarwal',email:'meena@jainco.com',role:'Employee',dept:'Marketing',desig:'Content Writer',phone:'+91 98001 88888',active:false,spend:45000,color:'#f43f5e'},
+  {id:9,fname:'Suresh',lname:'Nair',email:'suresh@jainco.com',role:'Employee',dept:'Sales',desig:'Sales Rep',phone:'+91 98001 99999',active:true,spend:132000,color:'#84cc16'},
+  {id:10,fname:'Anita',lname:'Desai',email:'anita@jainco.com',role:'Manager',dept:'Finance',desig:'Finance Manager',phone:'+91 98002 11111',active:true,spend:280000,color:'#a855f7'},
+  {id:11,fname:'Vijay',lname:'Mishra',email:'vijay@jainco.com',role:'Employee',dept:'IT',desig:'Developer',phone:'+91 98002 22222',active:true,spend:167000,color:'#06b6d4'},
+  {id:12,fname:'Pooja',lname:'Gupta',email:'pooja@jainco.com',role:'Employee',dept:'HR',desig:'Recruiter',phone:'+91 98002 33333',active:true,spend:58000,color:'#f59e0b'},
+  {id:13,fname:'Nikhil',lname:'Jain',email:'nikhil@jainco.com',role:'Employee',dept:'Marketing',desig:'Designer',phone:'+91 98002 44444',active:true,spend:89000,color:'#10b981'},
+  {id:14,fname:'Ritu',lname:'Saxena',email:'ritu@jainco.com',role:'Viewer',dept:'Finance',desig:'Intern',phone:'+91 98002 55555',active:true,spend:22000,color:'#ef4444'},
+  {id:15,fname:'Manoj',lname:'Tiwari',email:'manoj@jainco.com',role:'Employee',dept:'Sales',desig:'Regional Manager',phone:'+91 98002 66666',active:true,spend:198000,color:'#7c3aed'},
+  {id:16,fname:'Shweta',lname:'Chopra',email:'shweta@jainco.com',role:'Employee',dept:'Marketing',desig:'SEO Specialist',phone:'+91 98002 77777',active:true,spend:112000,color:'#0369a1'},
+  {id:17,fname:'Karan',lname:'Malhotra',email:'karan@jainco.com',role:'Employee',dept:'IT',desig:'DevOps Engineer',phone:'+91 98002 88888',active:true,spend:145000,color:'#15803d'},
+  {id:18,fname:'Divya',lname:'Reddy',email:'divya@jainco.com',role:'Employee',dept:'HR',desig:'HR Manager',phone:'+91 98002 99999',active:true,spend:93000,color:'#b45309'},
+  {id:19,fname:'Sanjay',lname:'Kapoor',email:'sanjay@jainco.com',role:'Employee',dept:'Sales',desig:'Inside Sales',phone:'+91 98003 11111',active:true,spend:117000,color:'#9f1239'},
+  {id:20,fname:'Amit',lname:'Rawat',email:'amit@jainco.com',role:'Super Admin',dept:'Finance',desig:'Finance Head',phone:'+91 98765 43210',active:true,spend:342500,color:'#1d4ed8'}
+];
+
+const CATS = ['Travel','Food','Office Supplies','Software','Training','Client Entertainment'];
+const SUBCATS = {
+  'Travel':['Flight','Train','Hotel','Cab','Fuel'],
+  'Food':['Client Lunch','Team Dinner','Conference Meals','Office Snacks'],
+  'Office Supplies':['Stationery','Printer Ink','Furniture','Electronics'],
+  'Software':['SaaS Tools','Licenses','Cloud Services','Subscriptions'],
+  'Training':['Online Courses','Workshops','Books','Certifications'],
+  'Client Entertainment':['Events','Gifts','Hospitality','Sponsorships']
+};
+const DEPTS = ['Sales','Marketing','IT','Finance','HR'];
+const STATUSES = ['Approved','Pending','Under Review','Rejected','Draft'];
+const STATUS_W = [0.4,0.3,0.2,0.08,0.02];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(arr){return arr[rand(0,arr.length-1)];}
+function wPick(arr,w){
+  const r=Math.random(),cum=[];
+  let s=0;for(let i=0;i<w.length;i++){s+=w[i];cum.push(s);}
+  for(let i=0;i<cum.length;i++){if(r<cum[i])return arr[i];}
+  return arr[arr.length-1];
+}
+
+let EXPENSES = [];
+(function genExpenses(){
+  const y=new Date().getFullYear();
+  for(let i=0;i<220;i++){
+    const u=pick(USERS);
+    const mo=rand(0,11);
+    const dy=rand(1,28);
+    const cat=pick(CATS);
+    EXPENSES.push({
+      id:i+1,
+      date:`${y}-${String(mo+1).padStart(2,'0')}-${String(dy).padStart(2,'0')}`,
+      emp:u.fname+' '+u.lname,
+      dept:u.dept,
+      cat:cat,
+      subcat:pick(SUBCATS[cat]),
+      amount:rand(500,85000),
+      currency:'INR',
+      status:wPick(STATUSES,STATUS_W),
+      approver:pick(['Anita Desai','Rajesh Kumar','Rahul Sharma']),
+      desc:'Expense for '+cat.toLowerCase()+' related activities',
+      userId:u.id
+    });
+  }
+  EXPENSES.sort((a,b)=>new Date(b.date)-new Date(a.date));
+})();
+
+let currentPage_exp = 1;
+let filteredExp = [...EXPENSES];
+let charts = {};
+let confirmCallback = null;
+let viewingExpId = null;
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goPage(id, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  const labels={'dashboard':'Dashboard','expenses':'All Expenses','expuser':'Expense vs User','users':'User Management','perms':'Permission Manager','email':'Email Settings','profile':'My Profile','admin':'Admin Panel'};
+  document.getElementById('breadcrumb-cur').textContent=labels[id]||id;
+  if(id==='dashboard') initDashboard();
+  if(id==='expenses') renderExpenses();
+  if(id==='expuser') renderExpUser();
+  if(id==='users') renderUsers();
+  if(id==='perms') renderPerms();
+  if(id==='admin'){renderAdmin();}
+}
+
+// ══════════════════════════════════════════
+// SIDEBAR
+// ══════════════════════════════════════════
+let sidebarOpen=true;
+function toggleSidebar(){
+  sidebarOpen=!sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('collapsed',!sidebarOpen);
+  document.getElementById('mainContent').classList.toggle('collapsed',!sidebarOpen);
+}
+
+// ══════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════
+function initDashboard(){
+  const now=new Date();
+  const thisMonth=now.getMonth();
+  const thisYear=now.getFullYear();
+  const monthExp=EXPENSES.filter(e=>{const d=new Date(e.date);return d.getMonth()===thisMonth&&d.getFullYear()===thisYear;});
+  const pending=EXPENSES.filter(e=>e.status==='Pending').length;
+  const approved=EXPENSES.filter(e=>e.status==='Approved').length;
+  const rejected=EXPENSES.filter(e=>e.status==='Rejected').length;
+  const totalAmt=monthExp.reduce((s,e)=>s+e.amount,0);
+  const kpis=[
+    {lbl:'Total Expenses',val:'₹'+fmtNum(totalAmt),chg:'+12%',up:true,bg:'#eef2ff',ic:'#6366f1',icon:'<circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8h8v8"/>'},
+    {lbl:'Pending Approvals',val:pending,chg:'-3 today',up:false,bg:'#fef9c3',ic:'#d97706',icon:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'},
+    {lbl:'Approved',val:approved,chg:'+18%',up:true,bg:'#dcfce7',ic:'#16a34a',icon:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'},
+    {lbl:'Rejected',val:rejected,chg:'+2',up:false,bg:'#fee2e2',ic:'#dc2626',icon:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>'},
+    {lbl:'Budget Used',val:'67%',chg:'+5% MoM',up:false,bg:'#f3e8ff',ic:'#7c3aed',icon:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>'},
+    {lbl:'Active Users',val:USERS.filter(u=>u.active).length,chg:'All online',up:true,bg:'#e0f2fe',ic:'#0284c7',icon:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'}
+  ];
+  const grid=document.getElementById('kpi-grid');
+  grid.innerHTML=kpis.map(k=>`
+    <div class="kpi-card" onclick="">
+      <div class="kpi-ico" style="background:${k.bg};color:${k.ic}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px">${k.icon}</svg>
+      </div>
+      <div class="kpi-lbl">${k.lbl}</div>
+      <div class="kpi-val" data-target="${k.val}">${k.val}</div>
+      <div class="kpi-chg ${k.up?'up':'dn'}">${k.up?'▲':'▼'} ${k.chg}</div>
+    </div>
+  `).join('');
+
+  // Charts
+  initCharts();
+
+  // Table
+  const tbody=document.getElementById('dash-tbody');
+  const recent=EXPENSES.slice(0,15);
+  tbody.innerHTML=recent.map(e=>`
+    <tr>
+      <td>${fmtDate(e.date)}</td>
+      <td class="fw6">${e.emp}</td>
+      <td><span class="badge b-gray">${e.cat}</span></td>
+      <td class="fw6">₹${fmtNum(e.amount)}</td>
+      <td>${statusBadge(e.status)}</td>
+      <td style="display:flex;gap:5px">
+        <button class="btn btn-s btn-sm" onclick="viewExpense(${e.id})">View</button>
+        ${e.status==='Pending'?`<button class="btn btn-ok btn-sm" onclick="quickApprove(${e.id})">✓</button>`:''}
+      </td>
+    </tr>
+  `).join('');
+
+  document.getElementById('nb-pend').textContent=pending;
+  animateKPIs();
+}
+
+function initCharts(){
+  // Destroy old
+  Object.values(charts).forEach(c=>{try{c.destroy();}catch(e){}});
+  charts={};
+
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#6366f1';
+  const txt=getComputedStyle(document.documentElement).getPropertyValue('--txt-m').trim()||'#94a3b8';
+  const brd=getComputedStyle(document.documentElement).getPropertyValue('--brd').trim()||'#e2e8f0';
+
+  // Monthly Trend
+  const monthTotals=MONTHS.map((_,mi)=>{
+    return EXPENSES.filter(e=>new Date(e.date).getMonth()===mi).reduce((s,e)=>s+e.amount,0);
+  });
+  charts.trend=new Chart(document.getElementById('chart-trend'),{type:'line',data:{labels:MONTHS,datasets:[{label:'Total Expenses',data:monthTotals,borderColor:acc,backgroundColor:acc+'20',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:acc}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+fmtNum(v),color:txt},grid:{color:brd}},x:{ticks:{color:txt},grid:{color:brd}}}}});
+
+  // Category Doughnut
+  const catTotals=CATS.map(c=>EXPENSES.filter(e=>e.cat===c).reduce((s,e)=>s+e.amount,0));
+  const catColors=['#6366f1','#0ea5e9','#22c55e','#f97316','#8b5cf6','#ec4899'];
+  charts.cat=new Chart(document.getElementById('chart-cat'),{type:'doughnut',data:{labels:CATS,datasets:[{data:catTotals,backgroundColor:catColors,borderWidth:2}]},options:{responsive:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{font:{size:11},color:txt,boxWidth:12}}}}});
+
+  // Top 5 Users Bar
+  const topUsers=[...USERS].sort((a,b)=>b.spend-a.spend).slice(0,5);
+  charts.users=new Chart(document.getElementById('chart-users'),{type:'bar',data:{labels:topUsers.map(u=>u.fname),datasets:[{label:'Total Spend',data:topUsers.map(u=>u.spend),backgroundColor:topUsers.map(u=>u.color+'cc'),borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+fmtNum(v),color:txt},grid:{color:brd}},x:{ticks:{color:txt},grid:{display:false}}}}});
+
+  // Budget vs Actual
+  const budgets=[300000,250000,400000,200000,150000];
+  const actuals=DEPTS.map(d=>EXPENSES.filter(e=>e.dept===d).reduce((s,e)=>s+e.amount,0));
+  charts.budget=new Chart(document.getElementById('chart-budget'),{type:'bar',data:{labels:DEPTS,datasets:[{label:'Budget',data:budgets,backgroundColor:acc+'44',borderRadius:4},{label:'Actual',data:actuals,backgroundColor:acc+'cc',borderRadius:4}]},options:{responsive:true,plugins:{legend:{labels:{color:txt,font:{size:11}}}},scales:{y:{ticks:{callback:v=>'₹'+fmtNum(v),color:txt},grid:{color:brd}},x:{ticks:{color:txt},grid:{display:false}}}}});
+}
+
+function animateKPIs(){
+  document.querySelectorAll('.kpi-val').forEach(el=>{
+    const raw=el.dataset.target;
+    if(!raw||isNaN(raw.replace(/[₹%,]/g,'')))return;
+    const isRupee=raw.startsWith('₹');
+    const isPercent=raw.endsWith('%');
+    const num=parseInt(raw.replace(/[^0-9]/g,''));
+    let cur=0;
+    const steps=40,inc=num/steps;
+    const iv=setInterval(()=>{
+      cur+=inc;
+      if(cur>=num){cur=num;clearInterval(iv);}
+      if(isRupee)el.textContent='₹'+fmtNum(Math.round(cur));
+      else if(isPercent)el.textContent=Math.round(cur)+'%';
+      else el.textContent=Math.round(cur);
+    },30);
+  });
+}
+
+// ══════════════════════════════════════════
+// ALL EXPENSES
+// ══════════════════════════════════════════
+function renderExpenses(){
+  const search=(document.getElementById('exp-search')||{}).value?.toLowerCase()||'';
+  const cat=(document.getElementById('exp-cat')||{}).value||'';
+  const status=(document.getElementById('exp-status')||{}).value||'';
+  const dept=(document.getElementById('exp-dept')||{}).value||'';
+  const d1=(document.getElementById('exp-date1')||{}).value||'';
+  const d2=(document.getElementById('exp-date2')||{}).value||'';
+  const pgSz=parseInt((document.getElementById('exp-pgsz')||{}).value||10);
+
+  filteredExp=EXPENSES.filter(e=>{
+    if(search&&!e.emp.toLowerCase().includes(search)&&!e.cat.toLowerCase().includes(search)&&!e.desc.toLowerCase().includes(search))return false;
+    if(cat&&e.cat!==cat)return false;
+    if(status&&e.status!==status)return false;
+    if(dept&&e.dept!==dept)return false;
+    if(d1&&e.date<d1)return false;
+    if(d2&&e.date>d2)return false;
+    return true;
+  });
+
+  const total=filteredExp.length;
+  const pages=Math.ceil(total/pgSz);
+  if(currentPage_exp>pages)currentPage_exp=1;
+  const start=(currentPage_exp-1)*pgSz;
+  const pageData=filteredExp.slice(start,start+pgSz);
+
+  const tbody=document.getElementById('exp-tbody');
+  tbody.innerHTML=pageData.map(e=>`
+    <tr>
+      <td><input type="checkbox" class="checkbox exp-chk" data-id="${e.id}"></td>
+      <td>${fmtDate(e.date)}</td>
+      <td class="fw6">${e.emp}</td>
+      <td><span class="badge b-gray" style="font-size:10.5px">${e.dept}</span></td>
+      <td>${e.cat}<div style="font-size:10px;color:var(--txt-m)">${e.subcat}</div></td>
+      <td class="fw6">₹${fmtNum(e.amount)}</td>
+      <td>${statusBadge(e.status)}</td>
+      <td style="font-size:12px;color:var(--txt-s)">${e.approver}</td>
+      <td style="display:flex;gap:4px">
+        <button class="btn btn-s btn-sm" onclick="viewExpense(${e.id})">View</button>
+        ${e.status==='Pending'||e.status==='Under Review'?`<button class="btn btn-ok btn-sm" onclick="quickApprove(${e.id})">✓</button><button class="btn btn-d btn-sm" onclick="quickReject(${e.id})">✗</button>`:''}
+      </td>
+    </tr>
+  `).join('');
+
+  document.getElementById('exp-info').textContent=`Showing ${start+1}–${Math.min(start+pgSz,total)} of ${total} records`;
+
+  // Pagination
+  const pgnEl=document.getElementById('exp-pgn');
+  let pgHtml=`<button class="pg-btn" onclick="changePage(${currentPage_exp-1})">‹</button>`;
+  for(let i=1;i<=Math.min(pages,7);i++){
+    pgHtml+=`<button class="pg-btn ${i===currentPage_exp?'on':''}" onclick="changePage(${i})">${i}</button>`;
+  }
+  pgHtml+=`<button class="pg-btn" onclick="changePage(${currentPage_exp+1})">›</button>`;
+  pgnEl.innerHTML=pgHtml;
+}
+
+function changePage(p){
+  const pgSz=parseInt((document.getElementById('exp-pgsz')||{}).value||10);
+  const pages=Math.ceil(filteredExp.length/pgSz);
+  if(p<1||p>pages)return;
+  currentPage_exp=p;
+  renderExpenses();
+}
+
+function toggleAll(){
+  const all=document.getElementById('chk-all').checked;
+  document.querySelectorAll('.exp-chk').forEach(c=>c.checked=all);
+}
+
+function bulkAction(action){
+  const ids=Array.from(document.querySelectorAll('.exp-chk:checked')).map(c=>parseInt(c.dataset.id));
+  if(!ids.length){showToast('Please select expenses first','warn');return;}
+  ids.forEach(id=>{
+    const e=EXPENSES.find(e=>e.id===id);
+    if(e) e.status=action==='approve'?'Approved':'Rejected';
+  });
+  renderExpenses();
+  showToast(`${ids.length} expense(s) ${action}d!`,'ok');
+}
+
+// ══════════════════════════════════════════
+// EXPENSE VS USER
+// ══════════════════════════════════════════
+function renderExpUser(){
+  const dept=(document.getElementById('evu-dept')||{}).value||'';
+  const users=dept?USERS.filter(u=>u.dept===dept):USERS.slice(0,12);
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#6366f1';
+  const txt=getComputedStyle(document.documentElement).getPropertyValue('--txt-m').trim()||'#94a3b8';
+  const brd=getComputedStyle(document.documentElement).getPropertyValue('--brd').trim()||'#e2e8f0';
+
+  // Dept bar
+  if(charts.deptbar)charts.deptbar.destroy();
+  const deptTotals=DEPTS.map(d=>EXPENSES.filter(e=>e.dept===d).reduce((s,e)=>s+e.amount,0));
+  charts.deptbar=new Chart(document.getElementById('chart-deptbar'),{type:'bar',data:{labels:DEPTS,datasets:[{label:'Total Spend',data:deptTotals,backgroundColor:['#6366f1cc','#0ea5e9cc','#22c55ecc','#f97316cc','#8b5cf6cc'],borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+fmtNum(v),color:txt},grid:{color:brd}},x:{ticks:{color:txt},grid:{display:false}}}}});
+
+  // Radar for first user
+  if(charts.radar)charts.radar.destroy();
+  const u=users[0];
+  if(u){
+    document.getElementById('radar-user-name').textContent=u.fname+' '+u.lname;
+    const uExp=EXPENSES.filter(e=>e.userId===u.id);
+    const catData=CATS.map(c=>uExp.filter(e=>e.cat===c).reduce((s,e)=>s+e.amount,0));
+    charts.radar=new Chart(document.getElementById('chart-radar'),{type:'radar',data:{labels:CATS,datasets:[{label:u.fname,data:catData,backgroundColor:acc+'33',borderColor:acc,pointBackgroundColor:acc}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{r:{ticks:{color:txt,backdropColor:'transparent'},grid:{color:brd},pointLabels:{color:txt,font:{size:10}}}}}});
+  }
+
+  // Heatmap
+  renderHeatmap(users);
+}
+
+function renderHeatmap(users){
+  if(!users){
+    const dept=(document.getElementById('evu-dept')||{}).value||'';
+    users=dept?USERS.filter(u=>u.dept===dept):USERS.slice(0,10);
+  }
+  const wrap=document.getElementById('heatmap-wrap');
+  const maxSpend=Math.max(...users.map(u=>{
+    return Math.max(...MONTHS.map((_,mi)=>EXPENSES.filter(e=>e.userId===u.id&&new Date(e.date).getMonth()===mi).reduce((s,e)=>s+e.amount,0)));
+  }),1);
+
+  let html=`<table style="width:100%;min-width:700px"><thead><tr><th style="text-align:left">User</th>`;
+  MONTHS.forEach(m=>html+=`<th>${m}</th>`);
+  html+=`<th>Total</th></tr></thead><tbody>`;
+
+  users.forEach(u=>{
+    html+=`<tr><td class="fw6" style="font-size:12.5px">${u.fname} ${u.lname}</td>`;
+    let total=0;
+    MONTHS.forEach((_,mi)=>{
+      const amt=EXPENSES.filter(e=>e.userId===u.id&&new Date(e.date).getMonth()===mi).reduce((s,e)=>s+e.amount,0);
+      total+=amt;
+      const intensity=amt/maxSpend;
+      const alpha=Math.max(0.08,intensity);
+      html+=`<td><div class="hm-cell" style="background:${u.color}${Math.round(alpha*255).toString(16).padStart(2,'0')};color:${intensity>0.5?'#fff':u.color};min-width:60px" onclick="showUserRadar(${u.id})">${amt>0?'₹'+fmtNum(amt):'-'}</div></td>`;
+    });
+    html+=`<td class="fw6 txt-acc">₹${fmtNum(total)}</td></tr>`;
+  });
+
+  html+=`</tbody></table>`;
+  wrap.innerHTML=html;
+}
+
+function showUserRadar(userId){
+  const u=USERS.find(u=>u.id===userId);
+  if(!u||!charts.radar)return;
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#6366f1';
+  charts.radar.destroy();
+  document.getElementById('radar-user-name').textContent=u.fname+' '+u.lname;
+  const uExp=EXPENSES.filter(e=>e.userId===u.id);
+  const catData=CATS.map(c=>uExp.filter(e=>e.cat===c).reduce((s,e)=>s+e.amount,0));
+  const txt=getComputedStyle(document.documentElement).getPropertyValue('--txt-m').trim()||'#94a3b8';
+  const brd=getComputedStyle(document.documentElement).getPropertyValue('--brd').trim()||'#e2e8f0';
+  charts.radar=new Chart(document.getElementById('chart-radar'),{type:'radar',data:{labels:CATS,datasets:[{label:u.fname,data:catData,backgroundColor:u.color+'33',borderColor:u.color,pointBackgroundColor:u.color}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{r:{ticks:{color:txt,backdropColor:'transparent'},grid:{color:brd},pointLabels:{color:txt,font:{size:10}}}}}});
+}
+
+// ══════════════════════════════════════════
+// USERS
+// ══════════════════════════════════════════
+function renderUsers(){
+  const grid=document.getElementById('user-cards');
+  grid.innerHTML=USERS.map(u=>`
+    <div class="u-card">
+      <div class="u-card-ava" style="background:${u.color}">${u.fname[0]}${u.lname[0]}</div>
+      <div class="u-card-nm">${u.fname} ${u.lname}</div>
+      <div class="u-card-rl"><span class="badge ${roleBadge(u.role)}">${u.role}</span></div>
+      <div style="font-size:12px;color:var(--txt-s);margin-bottom:8px">${u.dept} · ${u.desig}</div>
+      <div class="u-card-sp">₹${fmtNum(u.spend)}</div>
+      <div class="u-card-sl">Total Spend</div>
+      <div style="margin-top:12px;display:flex;gap:5px;justify-content:center">
+        <button class="btn btn-s btn-sm" onclick="editUser(${u.id})">Edit</button>
+        <label class="tog" title="${u.active?'Active':'Inactive'}"><input type="checkbox" ${u.active?'checked':''} onchange="toggleUser(${u.id},this)"><span class="tog-sl"></span></label>
+        <button class="btn btn-d btn-sm" onclick="deleteUser(${u.id})">Delete</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Activity log
+  const tbody=document.getElementById('activity-log-tbody');
+  const logs=[
+    ['Rahul Sharma','Login','Dashboard','2025-01-15 09:12','192.168.1.10'],
+    ['Priya Mehta','Submit Expense','Expenses','2025-01-15 10:30','192.168.1.22'],
+    ['Anil Joshi','Approve Expense','Expenses','2025-01-15 11:00','10.0.0.5'],
+    ['Sunita Verma','Export CSV','Reports','2025-01-14 16:45','192.168.1.35'],
+    ['Amit Rawat','Changed Permission','Settings','2025-01-14 15:10','192.168.1.1'],
+    ['Manoj Tiwari','Add Expense','Expenses','2025-01-13 13:25','192.168.1.55'],
+    ['Kavita Singh','Profile Update','Profile','2025-01-13 09:00','192.168.1.42'],
+  ];
+  tbody.innerHTML=logs.map(([u,a,m,d,ip])=>`<tr><td class="fw6">${u}</td><td>${a}</td><td><span class="badge b-gray">${m}</span></td><td class="txt-m">${d}</td><td class="txt-m">${ip}</td></tr>`).join('');
+}
+
+function editUser(id){
+  const u=USERS.find(u=>u.id===id);
+  if(!u)return;
+  document.getElementById('user-modal-title').textContent='Edit User';
+  document.getElementById('nu-fname').value=u.fname;
+  document.getElementById('nu-lname').value=u.lname;
+  document.getElementById('nu-email').value=u.email;
+  document.getElementById('nu-role').value=u.role;
+  document.getElementById('nu-dept').value=u.dept;
+  document.getElementById('nu-desig').value=u.desig;
+  document.getElementById('nu-phone').value=u.phone;
+  openModal('addUser');
+}
+
+function saveUser(){
+  const fn=document.getElementById('nu-fname').value;
+  const ln=document.getElementById('nu-lname').value;
+  const em=document.getElementById('nu-email').value;
+  const rl=document.getElementById('nu-role').value;
+  const dp=document.getElementById('nu-dept').value;
+  if(!fn||!ln||!em||!rl||!dp){showToast('Please fill all required fields','warn');return;}
+  const colors=['#6366f1','#0ea5e9','#22c55e','#f97316','#8b5cf6','#ec4899','#14b8a6'];
+  USERS.push({id:USERS.length+1,fname:fn,lname:ln,email:em,role:rl,dept:dp,desig:document.getElementById('nu-desig').value,phone:document.getElementById('nu-phone').value,active:true,spend:0,color:pick(colors)});
+  closeModal('addUser');
+  renderUsers();
+  showToast('User saved successfully!','ok');
+}
+
+function toggleUser(id,el){
+  const u=USERS.find(u=>u.id===id);
+  if(u){u.active=el.checked;showToast(`User ${el.checked?'activated':'deactivated'}`,'ok');}
+}
+
+function deleteUser(id){
+  confirmAction('Delete this user? All their data will remain but they will lose access.',()=>{
+    const i=USERS.findIndex(u=>u.id===id);
+    if(i>-1){USERS.splice(i,1);renderUsers();showToast('User deleted','ok');}
+  });
+}
+
+// ══════════════════════════════════════════
+// PERMISSIONS
+// ══════════════════════════════════════════
+const ROLES=['Super Admin','Admin','Manager','Employee','Viewer'];
+const MODULES=['Dashboard','Expenses','Users','Reports','Settings','Approve','Delete'];
+let permMatrix={
+  'Super Admin':[1,1,1,1,1,1,1],
+  'Admin':[1,1,1,1,1,1,0],
+  'Manager':[1,1,0,1,0,1,0],
+  'Employee':[1,1,0,0,0,0,0],
+  'Viewer':[1,0,0,0,0,0,0]
+};
+
+function renderPerms(){
+  const tbody=document.getElementById('perm-tbody');
+  tbody.innerHTML=ROLES.map(role=>`
+    <tr>
+      <td class="fw6">${role}</td>
+      ${MODULES.map((mod,mi)=>`
+        <td>
+          <label class="tog" style="margin:0 auto;display:flex;justify-content:center">
+            <input type="checkbox" ${permMatrix[role][mi]?'checked':''} data-role="${role}" data-mi="${mi}" onchange="updatePerm(this)">
+            <span class="tog-sl"></span>
+          </label>
+        </td>
+      `).join('')}
+    </tr>
+  `).join('');
+
+  const audTbody=document.getElementById('audit-tbody');
+  audTbody.innerHTML=`
+    <tr><td class="fw6">Amit Rawat</td><td>Manager</td><td>Approve</td><td><span class="badge b-err">Off</span></td><td><span class="badge b-ok">On</span></td><td class="txt-m">2025-01-15 14:30</td></tr>
+    <tr><td class="fw6">Amit Rawat</td><td>Employee</td><td>Reports</td><td><span class="badge b-ok">On</span></td><td><span class="badge b-err">Off</span></td><td class="txt-m">2025-01-14 09:15</td></tr>
+    <tr><td class="fw6">Amit Rawat</td><td>Viewer</td><td>Dashboard</td><td><span class="badge b-err">Off</span></td><td><span class="badge b-ok">On</span></td><td class="txt-m">2025-01-13 11:00</td></tr>
+  `;
+}
+
+function updatePerm(el){
+  const role=el.dataset.role;
+  const mi=parseInt(el.dataset.mi);
+  permMatrix[role][mi]=el.checked?1:0;
+}
+
+function savePerms(){
+  showToast('Permissions saved successfully!','ok');
+}
+
+// ══════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════
+function renderAdmin(){
+  document.getElementById('total-records').textContent=EXPENSES.length+' expenses, '+USERS.length+' users';
+
+  // Categories
+  const catTbody=document.getElementById('cat-tbody');
+  catTbody.innerHTML=CATS.map(c=>`
+    <tr>
+      <td class="fw6">${c}</td>
+      <td style="font-size:12px;color:var(--txt-s)">${SUBCATS[c].join(', ')}</td>
+      <td>${EXPENSES.filter(e=>e.cat===c).length}</td>
+      <td style="display:flex;gap:5px">
+        <button class="btn btn-s btn-sm">Edit</button>
+        <button class="btn btn-d btn-sm">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Departments
+  const deptTbody=document.getElementById('dept-tbody');
+  const deptHeads=['Rahul Sharma','Priya Mehta','Anil Joshi','Anita Desai','Divya Reddy'];
+  const budgets=[300000,250000,400000,200000,150000];
+  deptTbody.innerHTML=DEPTS.map((d,i)=>`
+    <tr>
+      <td class="fw6">${d}</td>
+      <td>${deptHeads[i]}</td>
+      <td>${USERS.filter(u=>u.dept===d).length}</td>
+      <td>₹${fmtNum(budgets[i])}</td>
+      <td style="display:flex;gap:5px">
+        <button class="btn btn-s btn-sm">Edit</button>
+        <button class="btn btn-d btn-sm">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Budget grid
+  const budgetGrid=document.getElementById('budget-grid');
+  budgetGrid.innerHTML=DEPTS.map((d,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--brd)">
+      <div style="flex:1;font-size:13px;font-weight:600">${d}</div>
+      <div style="flex:2">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px">
+          <span class="txt-m">₹${fmtNum(Math.round(budgets[i]*0.67))} used</span>
+          <span class="fw6">₹${fmtNum(budgets[i])}</span>
+        </div>
+        <div class="prog"><div class="prog-f" style="width:${Math.round(EXPENSES.filter(e=>e.dept===d).reduce((s,e)=>s+e.amount,0)/budgets[i]*100)}%"></div></div>
+      </div>
+      <input type="number" class="fi" value="${budgets[i]}" style="width:130px" onchange="showToast('Budget updated!','ok')">
+    </div>
+  `).join('');
+
+  // System logs
+  const sysLogs=document.getElementById('sys-log-tbody');
+  const logs=[
+    ['2025-01-15 14:35','INFO','Amit Rawat','Login','Successful login from 192.168.1.1'],
+    ['2025-01-15 14:30','INFO','System','Sync','Google Sheets sync completed: 5 records'],
+    ['2025-01-15 12:00','WARN','Rahul Sharma','Export','CSV export of 220 records'],
+    ['2025-01-15 10:15','INFO','Priya Mehta','Expense','New expense submitted: ₹15,000'],
+    ['2025-01-14 16:00','ERROR','System','Email','SMTP connection timeout'],
+    ['2025-01-14 11:00','INFO','Anil Joshi','Approve','Expense #105 approved'],
+  ];
+  const lvlBadge={'INFO':'b-info','WARN':'b-warn','ERROR':'b-err'};
+  sysLogs.innerHTML=logs.map(([t,l,u,a,d])=>`<tr><td class="txt-m">${t}</td><td><span class="badge ${lvlBadge[l]||'b-gray'}">${l}</span></td><td class="fw6">${u}</td><td>${a}</td><td style="font-size:12px;color:var(--txt-s)">${d}</td></tr>`).join('');
+
+  // Profile activity
+  const myAct=document.getElementById('my-activity-tbody');
+  if(myAct) myAct.innerHTML=[
+    ['Approve Expense','Expenses','Approved #204 — ₹32,000','2025-01-15 14:30'],
+    ['Login','System','Login from 192.168.1.1','2025-01-15 09:05'],
+    ['Export Data','Reports','Exported expense report Jan 2025','2025-01-14 17:00'],
+    ['Edit Profile','Profile','Updated phone number','2025-01-14 10:30'],
+    ['Add User','Users','Added user: Ritu Saxena','2025-01-13 14:15'],
+  ].map(([a,m,d,t])=>`<tr><td class="fw6">${a}</td><td><span class="badge b-gray">${m}</span></td><td style="font-size:12px;color:var(--txt-s)">${d}</td><td class="txt-m">${t}</td></tr>`).join('');
+}
+
+function switchAdminTab(el,tid){
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  ['at-system','at-cats','at-depts','at-budget','at-gsheets','at-logs'].forEach(id=>{
+    const e=document.getElementById(id);
+    if(e)e.style.display=id===tid?'block':'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════
+function openModal(id){
+  const ov=document.getElementById('modal-'+id);
+  if(ov){ov.classList.add('open');document.body.style.overflow='hidden';}
+  if(id==='addExpense'){
+    document.getElementById('ne-date').value=new Date().toISOString().split('T')[0];
+    populateApprovers();
+  }
+}
+
+function closeModal(id){
+  const ov=document.getElementById('modal-'+id);
+  if(ov){ov.classList.remove('open');}
+  document.body.style.overflow='';
+}
+
+function populateApprovers(){
+  const sel=document.getElementById('ne-approver');
+  sel.innerHTML='<option value="">Select approver</option>'+USERS.filter(u=>['Manager','Admin','Super Admin'].includes(u.role)).map(u=>`<option>${u.fname} ${u.lname}</option>`).join('');
+}
+
+function updateSubCat(){
+  const cat=document.getElementById('ne-cat').value;
+  const sel=document.getElementById('ne-subcat');
+  sel.innerHTML=cat&&SUBCATS[cat]?SUBCATS[cat].map(s=>`<option>${s}</option>`).join(''):'<option>Select category first</option>';
+}
+
+function saveExpense(status){
+  const date=document.getElementById('ne-date').value;
+  const emp=document.getElementById('ne-emp').value;
+  const dept=document.getElementById('ne-dept').value;
+  const cat=document.getElementById('ne-cat').value;
+  const amount=parseFloat(document.getElementById('ne-amount').value);
+  if(!date||!emp||!dept||!cat||!amount){showToast('Please fill all required fields','warn');return;}
+  EXPENSES.unshift({
+    id:EXPENSES.length+1,date,emp,dept,cat,
+    subcat:document.getElementById('ne-subcat').value||'',
+    amount,currency:document.getElementById('ne-currency').value,
+    status:status==='draft'?'Draft':'Pending',
+    approver:document.getElementById('ne-approver').value||'Pending',
+    desc:document.getElementById('ne-desc').value,
+    userId:20
+  });
+  closeModal('addExpense');
+  showToast(status==='draft'?'Expense saved as draft!':'Expense submitted for approval!','ok');
+  if(document.getElementById('page-expenses').classList.contains('active'))renderExpenses();
+}
+
+function viewExpense(id){
+  const e=EXPENSES.find(e=>e.id===id);
+  if(!e)return;
+  viewingExpId=id;
+  document.getElementById('view-expense-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div><div class="txt-m">Date</div><div class="fw6">${fmtDate(e.date)}</div></div>
+      <div><div class="txt-m">Status</div>${statusBadge(e.status)}</div>
+      <div><div class="txt-m">Employee</div><div class="fw6">${e.emp}</div></div>
+      <div><div class="txt-m">Department</div><div class="fw6">${e.dept}</div></div>
+      <div><div class="txt-m">Category</div><div class="fw6">${e.cat}</div></div>
+      <div><div class="txt-m">Sub-category</div><div class="fw6">${e.subcat||'—'}</div></div>
+      <div><div class="txt-m">Amount</div><div class="fw6 txt-acc" style="font-size:16px">₹${fmtNum(e.amount)}</div></div>
+      <div><div class="txt-m">Currency</div><div class="fw6">${e.currency||'INR'}</div></div>
+      <div style="grid-column:1/-1"><div class="txt-m">Description</div><div style="font-size:13px">${e.desc||'No description'}</div></div>
+      <div><div class="txt-m">Approver</div><div class="fw6">${e.approver}</div></div>
+    </div>
+  `;
+  openModal('viewExpense');
+}
+
+function approveExpense(){
+  if(!viewingExpId)return;
+  const e=EXPENSES.find(e=>e.id===viewingExpId);
+  if(e){e.status='Approved';closeModal('viewExpense');showToast('Expense approved!','ok');renderExpenses();}
+}
+
+function rejectExpense(){
+  if(!viewingExpId)return;
+  confirmAction('Reject this expense?',()=>{
+    const e=EXPENSES.find(e=>e.id===viewingExpId);
+    if(e){e.status='Rejected';closeModal('viewExpense');showToast('Expense rejected','warn');renderExpenses();}
+  });
+}
+
+function quickApprove(id){
+  const e=EXPENSES.find(e=>e.id===id);
+  if(e){e.status='Approved';renderExpenses();showToast('Expense #'+id+' approved!','ok');}
+}
+
+function quickReject(id){
+  const e=EXPENSES.find(e=>e.id===id);
+  if(e){e.status='Rejected';renderExpenses();showToast('Expense #'+id+' rejected','warn');}
+}
+
+function previewReceipt(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('receipt-preview').innerHTML=file.type.startsWith('image/')?`<img src="${e.target.result}" style="max-width:100%;max-height:120px;border-radius:6px;border:1px solid var(--brd)">`:`<div class="info-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>PDF uploaded: ${file.name}</div>`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ══════════════════════════════════════════
+// THEME
+// ══════════════════════════════════════════
+function toggleTheme(){
+  document.getElementById('themePanel').classList.toggle('open');
+}
+
+function setTheme(theme, el){
+  document.documentElement.setAttribute('data-theme',theme);
+  localStorage.setItem('jainco-theme',theme);
+  document.querySelectorAll('.t-opt').forEach(o=>o.classList.remove('on'));
+  if(el)el.classList.add('on');
+  document.getElementById('themePanel').classList.remove('open');
+  // Reinit charts with new colors
+  if(document.getElementById('page-dashboard').classList.contains('active'))setTimeout(initCharts,50);
+  if(document.getElementById('page-expuser').classList.contains('active'))setTimeout(renderExpUser,50);
+}
+
+function loadTheme(){
+  const saved=localStorage.getItem('jainco-theme')||'light';
+  document.documentElement.setAttribute('data-theme',saved);
+  document.querySelectorAll('.t-opt').forEach(o=>{
+    if(o.getAttribute('onclick')?.includes(`'${saved}'`))o.classList.add('on');
+    else o.classList.remove('on');
+  });
+}
+
+// ══════════════════════════════════════════
+// NOTIFICATIONS
+// ══════════════════════════════════════════
+const NOTIFS=[
+  {title:'Expense Approved',msg:'Your travel expense of ₹45,000 has been approved by Anita Desai',time:'2 min ago',unread:true},
+  {title:'New Pending Approval',msg:'Rahul Sharma submitted ₹28,500 for Client Entertainment',time:'15 min ago',unread:true},
+  {title:'Budget Alert',msg:'IT Department has used 85% of monthly budget',time:'1 hr ago',unread:true},
+  {title:'Expense Rejected',msg:'Office supplies expense of ₹12,000 was rejected',time:'3 hrs ago',unread:false},
+  {title:'Weekly Report Ready',msg:'January 2025 expense summary is ready to download',time:'Yesterday',unread:false},
+  {title:'User Added',msg:'New user Ritu Saxena was added to Finance team',time:'2 days ago',unread:false},
+];
+
+function populateNotifs(){
+  const list=document.getElementById('notif-list');
+  list.innerHTML=NOTIFS.map((n,i)=>`
+    <div class="n-item ${n.unread?'unread':''}" onclick="markRead(${i})">
+      <div class="n-t">${n.title}</div>
+      <div class="n-m">${n.msg}</div>
+      <div class="n-time">${n.time}</div>
+    </div>
+  `).join('');
+}
+
+function toggleNotif(){
+  document.getElementById('notifDrawer').classList.toggle('open');
+}
+
+function markRead(i){NOTIFS[i].unread=false;populateNotifs();}
+function markAllRead(){NOTIFS.forEach(n=>n.unread=false);populateNotifs();}
+
+// ══════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════
+function openSearch(){
+  document.getElementById('searchOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('srch-input').focus(),100);
+}
+
+function closeSearch(e){
+  if(!e||e.target===document.getElementById('searchOverlay')){
+    document.getElementById('searchOverlay').classList.remove('open');
+    document.getElementById('srch-input').value='';
+    document.getElementById('srch-results').innerHTML='';
+  }
+}
+
+function doSearch(q){
+  const res=document.getElementById('srch-results');
+  if(!q){res.innerHTML='';return;}
+  q=q.toLowerCase();
+  const expResults=EXPENSES.filter(e=>e.emp.toLowerCase().includes(q)||e.cat.toLowerCase().includes(q)||e.desc.toLowerCase().includes(q)).slice(0,4);
+  const userResults=USERS.filter(u=>(u.fname+' '+u.lname).toLowerCase().includes(q)||u.email.toLowerCase().includes(q)).slice(0,3);
+  let html='';
+  if(expResults.length){
+    html+=`<div style="padding:7px 15px 3px;font-size:10.5px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px">Expenses</div>`;
+    html+=expResults.map(e=>`
+      <div class="s-item" onclick="viewExpense(${e.id});closeSearch()">
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8h8v8"/></svg></div>
+        <div><div class="s-lbl">${e.emp} — ${e.cat}</div><div class="s-meta">₹${fmtNum(e.amount)} · ${statusBadge(e.status)} · ${fmtDate(e.date)}</div></div>
+      </div>
+    `).join('');
+  }
+  if(userResults.length){
+    html+=`<div style="padding:7px 15px 3px;font-size:10.5px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px">Users</div>`;
+    html+=userResults.map(u=>`
+      <div class="s-item" onclick="goPage('users',document.querySelector('[onclick*=users]'));closeSearch()">
+        <div class="s-ico" style="background:${u.color}22"><svg viewBox="0 0 24 24" fill="none" stroke="${u.color}" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="s-lbl">${u.fname} ${u.lname}</div><div class="s-meta">${u.role} · ${u.dept}</div></div>
+      </div>
+    `).join('');
+  }
+  if(!html) html=`<div style="padding:24px;text-align:center;color:var(--txt-m);font-size:13px">No results for "${q}"</div>`;
+  res.innerHTML=html;
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+function showToast(msg,type='info'){
+  const c=document.getElementById('toastContainer');
+  const icons={ok:'<polyline points="20 6 9 17 4 12"/>',err:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',warn:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'};
+  const clr={ok:'var(--ok)',err:'var(--err)',warn:'var(--warn)',info:'var(--info)'};
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.innerHTML=`<svg class="t-icon" viewBox="0 0 24 24" style="stroke:${clr[type]||clr.info}">${icons[type]||icons.info}</svg><span class="t-msg">${msg}</span><span class="t-x" onclick="this.parentElement.remove()">✕</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(18px)';t.style.transition='all .25s';setTimeout(()=>t.remove(),300);},3000);
+}
+
+// ══════════════════════════════════════════
+// CONFIRM
+// ══════════════════════════════════════════
+function confirmAction(msg, cb){
+  document.getElementById('cnf-msg').textContent=msg;
+  document.getElementById('confirmDialog').classList.add('open');
+  document.getElementById('cnf-ok-btn').onclick=()=>{closeConfirm();cb&&cb();};
+  confirmCallback=cb;
+}
+
+function closeConfirm(){
+  document.getElementById('confirmDialog').classList.remove('open');
+}
+
+// ══════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════
+function fmtNum(n){return Math.round(n).toLocaleString('en-IN');}
+function fmtDate(d){const dt=new Date(d);return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+
+function statusBadge(s){
+  const m={
+    'Approved':'<span class="badge b-ok">Approved</span>',
+    'Pending':'<span class="badge b-warn"><span class="pulse"></span>Pending</span>',
+    'Under Review':'<span class="badge b-info">Under Review</span>',
+    'Rejected':'<span class="badge b-err">Rejected</span>',
+    'Draft':'<span class="badge b-gray">Draft</span>'
+  };
+  return m[s]||`<span class="badge b-gray">${s}</span>`;
+}
+
+function roleBadge(r){
+  const m={'Super Admin':'b-err','Admin':'b-purple','Manager':'b-info','Employee':'b-ok','Viewer':'b-gray'};
+  return m[r]||'b-gray';
+}
+
+function sortTable(tid, col){
+  const tbl=document.getElementById(tid);
+  if(!tbl)return;
+  const tbody=tbl.querySelector('tbody');
+  const rows=Array.from(tbody.querySelectorAll('tr'));
+  const asc=tbl.dataset.sortDir==='asc';
+  rows.sort((a,b)=>{
+    const av=a.cells[col]?.textContent.trim()||'';
+    const bv=b.cells[col]?.textContent.trim()||'';
+    const an=parseFloat(av.replace(/[^0-9.]/g,''));
+    const bn=parseFloat(bv.replace(/[^0-9.]/g,''));
+    if(!isNaN(an)&&!isNaN(bn))return asc?an-bn:bn-an;
+    return asc?av.localeCompare(bv):bv.localeCompare(av);
+  });
+  tbl.dataset.sortDir=asc?'desc':'asc';
+  rows.forEach(r=>tbody.appendChild(r));
+}
+
+function filterDashTable(){
+  const q=document.getElementById('dash-search').value.toLowerCase();
+  document.querySelectorAll('#dash-tbody tr').forEach(tr=>{
+    tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+
+function exportCSV(){
+  const rows=[['Date','Employee','Department','Category','Amount','Status','Approver','Description']];
+  filteredExp.forEach(e=>rows.push([e.date,e.emp,e.dept,e.cat,e.amount,e.status,e.approver,e.desc]));
+  const csv=rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='jainco-expenses.csv';
+  a.click();
+  showToast('CSV exported successfully!','ok');
+}
+
+function exportAllData(){
+  const data=JSON.stringify({expenses:EXPENSES,users:USERS,permissions:permMatrix},null,2);
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);
+  a.download='jainco-backup.json';
+  a.click();
+  showToast('Data exported as JSON!','ok');
+}
+
+function checkStrength(el){
+  const v=el.value;
+  let score=0;
+  if(v.length>=8)score++;
+  if(/[A-Z]/.test(v))score++;
+  if(/[0-9]/.test(v))score++;
+  if(/[^A-Za-z0-9]/.test(v))score++;
+  const bars=['s1','s2','s3','s4'];
+  const cls=['w','w','m','m','s'];
+  const lbls=['','Weak','Fair','Good','Strong'];
+  bars.forEach((id,i)=>{
+    const el2=document.getElementById(id);
+    el2.className='str-b '+(i<score?cls[score]:'');
+  });
+  const lbl=document.getElementById('str-label');
+  if(lbl)lbl.textContent=lbls[score]||'';
+}
+
+function uploadAvatar(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const d=document.getElementById('prof-avatar-display');
+    d.innerHTML=`<img src="${e.target.result}" style="width:70px;height:70px;border-radius:50%;object-fit:cover">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function switchEmailTab(el,tid){
+  document.querySelectorAll('#page-email .tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  ['tpl-approve','tpl-reject','tpl-remind'].forEach(id=>{
+    document.getElementById(id).style.display=id===tid?'block':'none';
+  });
+}
+
+function testEmail(){
+  showToast('Test email sending...','info');
+  setTimeout(()=>showToast('Test email sent successfully to amit@jainco.com!','ok'),1500);
+}
+
+function saveEmailSettings(){showToast('Email settings saved!','ok');}
+function addCategory(){showToast('Category editor coming soon','info');}
+function addDept(){showToast('Department editor coming soon','info');}
+
+function syncGSheets(){
+  const url=document.getElementById('gs-url').value;
+  if(!url){showToast('Please enter Apps Script URL first','warn');return;}
+  showToast('Syncing with Google Sheets...','info');
+  document.getElementById('gs-status').textContent='Syncing...';
+  fetch(url+'?action=getExpenses')
+    .then(r=>r.json())
+    .then(data=>{
+      if(data.expenses&&data.expenses.length){
+        showToast(`Synced ${data.expenses.length} records from Google Sheets!`,'ok');
+      }else{
+        showToast('Sync completed (no new records)','ok');
+      }
+      document.getElementById('gs-status').textContent='Last synced: '+new Date().toLocaleString('en-IN');
+    })
+    .catch(()=>{
+      showToast('Sync failed — check URL or CORS settings','err');
+      document.getElementById('gs-status').textContent='Last sync failed';
+    });
+}
+
+// ══════════════════════════════════════════
+// KEYBOARD SHORTCUTS
+// ══════════════════════════════════════════
+let lastKey='';
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeSearch();
+    document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));
+    document.getElementById('themePanel').classList.remove('open');
+    document.getElementById('notifDrawer').classList.remove('open');
+    closeConfirm();
+    document.body.style.overflow='';
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch();}
+  if(lastKey==='g'){
+    if(e.key==='d'){goPage('dashboard',document.querySelector('.nav-item'));lastKey='';}
+    if(e.key==='e'){goPage('expenses',document.querySelectorAll('.nav-item')[1]);lastKey='';}
+    if(e.key==='u'){goPage('users',document.querySelectorAll('.nav-item')[3]);lastKey='';}
+  }
+  lastKey=e.key;
+});
+
+// Close overlays when clicking outside
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.t-panel')&&!e.target.closest('.icon-btn[onclick*=toggleTheme]')){
+    document.getElementById('themePanel').classList.remove('open');
+  }
+  if(!e.target.closest('.n-drawer')&&!e.target.closest('.icon-btn[onclick*=toggleNotif]')){
+    document.getElementById('notifDrawer').classList.remove('open');
+  }
+});
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  loadTheme();
+  populateNotifs();
+  initDashboard();
+  filteredExp=[...EXPENSES];
+});
+</script>
+</body>
+</html>

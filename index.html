@@ -336,7 +336,7 @@ canvas{max-width:100%}
   <div class="sb-foot">
     <div class="user-row" onclick="goPage('profile',document.querySelector('[onclick*=profile]'))">
       <div class="u-ava">AR</div>
-      <div><div class="u-name">Amit Rawat</div><div class="u-role">Super Admin</div></div>
+      <div><div class="u-name">Anil Mandal</div><div class="u-role">Super Admin</div></div>
     </div>
   </div>
   <div class="sb-toggle" onclick="toggleSidebar()">
@@ -373,7 +373,7 @@ canvas{max-width:100%}
   <!-- PAGE: DASHBOARD -->
   <div class="page active" id="page-dashboard">
     <div class="pg-head">
-      <div><div class="pg-title">Dashboard</div><div class="pg-sub">Welcome back, Amit! Here's what's happening today.</div></div>
+      <div><div class="pg-title">Dashboard</div><div class="pg-sub">Welcome back, Anil! Here's what's happening today.</div></div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-s" onclick="exportCSV()">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -633,7 +633,7 @@ canvas{max-width:100%}
             </div>
           </div>
           <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
-          <div style="font-size:16px;font-weight:700;margin-bottom:3px">Amit Rawat</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:3px">Anil Mandal</div>
           <div class="txt-m">Super Admin · Finance</div>
           <div style="margin-top:10px;display:flex;gap:6px;justify-content:center">
             <span class="badge b-ok">Active</span>
@@ -653,10 +653,10 @@ canvas{max-width:100%}
         <div class="card" style="margin-bottom:14px">
           <div class="card-head"><div class="card-title">Personal Information</div></div>
           <div class="fgrid">
-            <div class="fg"><label class="fl">First Name</label><input class="fi" value="Amit"></div>
+            <div class="fg"><label class="fl">First Name</label><input class="fi" value="Anil"></div>
             <div class="fg"><label class="fl">Last Name</label><input class="fi" value="Rawat"></div>
           </div>
-          <div class="fg"><label class="fl">Email Address</label><input class="fi" value="amit.rawat@jainco.com" type="email"></div>
+          <div class="fg"><label class="fl">Email Address</label><input class="fi" value="anil.mandal@jainco.com" type="email"></div>
           <div class="fgrid">
             <div class="fg"><label class="fl">Phone</label><input class="fi" value="+91 98765 43210"></div>
             <div class="fg"><label class="fl">Designation</label><input class="fi" value="Finance Manager"></div>
@@ -968,7 +968,7 @@ const USERS = [
   {id:17,fname:'Karan',lname:'Malhotra',email:'karan@jainco.com',role:'Employee',dept:'IT',desig:'DevOps Engineer',phone:'+91 98002 88888',active:true,spend:145000,color:'#15803d'},
   {id:18,fname:'Divya',lname:'Reddy',email:'divya@jainco.com',role:'Employee',dept:'HR',desig:'HR Manager',phone:'+91 98002 99999',active:true,spend:93000,color:'#b45309'},
   {id:19,fname:'Sanjay',lname:'Kapoor',email:'sanjay@jainco.com',role:'Employee',dept:'Sales',desig:'Inside Sales',phone:'+91 98003 11111',active:true,spend:117000,color:'#9f1239'},
-  {id:20,fname:'Amit',lname:'Rawat',email:'amit@jainco.com',role:'Super Admin',dept:'Finance',desig:'Finance Head',phone:'+91 98765 43210',active:true,spend:342500,color:'#1d4ed8'}
+  {id:20,fname:'Anil',lname:'Rawat',email:'anil@jainco.com',role:'Super Admin',dept:'Finance',desig:'Finance Head',phone:'+91 98765 43210',active:true,spend:342500,color:'#1d4ed8'}
 ];
 
 const CATS = ['Travel','Food','Office Supplies','Software','Training','Client Entertainment'];
@@ -1342,7 +1342,7 @@ function renderUsers(){
     ['Priya Mehta','Submit Expense','Expenses','2025-01-15 10:30','192.168.1.22'],
     ['Anil Joshi','Approve Expense','Expenses','2025-01-15 11:00','10.0.0.5'],
     ['Sunita Verma','Export CSV','Reports','2025-01-14 16:45','192.168.1.35'],
-    ['Amit Rawat','Changed Permission','Settings','2025-01-14 15:10','192.168.1.1'],
+    ['Anil Mandal','Changed Permission','Settings','2025-01-14 15:10','192.168.1.1'],
     ['Manoj Tiwari','Add Expense','Expenses','2025-01-13 13:25','192.168.1.55'],
     ['Kavita Singh','Profile Update','Profile','2025-01-13 09:00','192.168.1.42'],
   ];
@@ -1420,9 +1420,9 @@ function renderPerms(){
 
   const audTbody=document.getElementById('audit-tbody');
   audTbody.innerHTML=`
-    <tr><td class="fw6">Amit Rawat</td><td>Manager</td><td>Approve</td><td><span class="badge b-err">Off</span></td><td><span class="badge b-ok">On</span></td><td class="txt-m">2025-01-15 14:30</td></tr>
-    <tr><td class="fw6">Amit Rawat</td><td>Employee</td><td>Reports</td><td><span class="badge b-ok">On</span></td><td><span class="badge b-err">Off</span></td><td class="txt-m">2025-01-14 09:15</td></tr>
-    <tr><td class="fw6">Amit Rawat</td><td>Viewer</td><td>Dashboard</td><td><span class="badge b-err">Off</span></td><td><span class="badge b-ok">On</span></td><td class="txt-m">2025-01-13 11:00</td></tr>
+    <tr><td class="fw6">Anil Mandal</td><td>Manager</td><td>Approve</td><td><span class="badge b-err">Off</span></td><td><span class="badge b-ok">On</span></td><td class="txt-m">2025-01-15 14:30</td></tr>
+    <tr><td class="fw6">Anil Mandal</td><td>Employee</td><td>Reports</td><td><span class="badge b-ok">On</span></td><td><span class="badge b-err">Off</span></td><td class="txt-m">2025-01-14 09:15</td></tr>
+    <tr><td class="fw6">Anil Mandal</td><td>Viewer</td><td>Dashboard</td><td><span class="badge b-err">Off</span></td><td><span class="badge b-ok">On</span></td><td class="txt-m">2025-01-13 11:00</td></tr>
   `;
 }
 
@@ -1492,7 +1492,7 @@ function renderAdmin(){
   // System logs
   const sysLogs=document.getElementById('sys-log-tbody');
   const logs=[
-    ['2025-01-15 14:35','INFO','Amit Rawat','Login','Successful login from 192.168.1.1'],
+    ['2025-01-15 14:35','INFO','Anil Mandal','Login','Successful login from 192.168.1.1'],
     ['2025-01-15 14:30','INFO','System','Sync','Google Sheets sync completed: 5 records'],
     ['2025-01-15 12:00','WARN','Rahul Sharma','Export','CSV export of 220 records'],
     ['2025-01-15 10:15','INFO','Priya Mehta','Expense','New expense submitted: ₹15,000'],
@@ -1863,7 +1863,7 @@ function switchEmailTab(el,tid){
 
 function testEmail(){
   showToast('Test email sending...','info');
-  setTimeout(()=>showToast('Test email sent successfully to amit@jainco.com!','ok'),1500);
+  setTimeout(()=>showToast('Test email sent successfully to anil@jainco.com!','ok'),1500);
 }
 
 function saveEmailSettings(){showToast('Email settings saved!','ok');}
